@@ -1,0 +1,47 @@
+[
+ {
+  "id": "library",
+  "title": "Your library",
+  "t": 1.99
+ },
+ {
+  "id": "tabs",
+  "title": "Notes in tabs",
+  "t": 10
+ },
+ {
+  "id": "tables",
+  "title": "Tables, maps and steps",
+  "t": 19.79
+ },
+ {
+  "id": "ask",
+  "title": "Ask Bookie",
+  "t": 32.58
+ },
+ {
+  "id": "revise",
+  "title": "Flashcards and quiz",
+  "t": 54.78
+ },
+ {
+  "id": "bookie",
+  "title": "Bookie's tricks",
+  "t": 63.57
+ },
+ {
+  "id": "paper",
+  "title": "Cut the paper",
+  "t": 81.73
+ },
+ {
+  "id": "looks",
+  "title": "Dark mode and typeset",
+  "t": 99.36
+ },
+ {
+  "id": "end",
+  "title": "End",
+  "t": 112.79
+ }
+]

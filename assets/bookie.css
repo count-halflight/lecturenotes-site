@@ -1,0 +1,62 @@
+/* Copied from the app by site/tools/build_site.py; edit app/src/lecturenotes/static/style.css instead. */
+#bookie-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+#bookie-layer.hidden-bk { display: none; }
+.bk { position: absolute; left: 0; top: 0; width: 104px; height: 92px; margin: -87px 0 0 -52px; transform-origin: 52px 42px; pointer-events: auto; cursor: grab; touch-action: none; will-change: transform; -webkit-tap-highlight-color: transparent; }
+.bk.dragging { cursor: grabbing; }
+.bk svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.bk-ink { stroke: #1e2028; }
+.bk-fly { position: absolute; left: 0; top: 0; pointer-events: none; font-family: var(--f-text); color: var(--ink); will-change: transform; white-space: pre; transform-origin: 50% 60%; }
+.bk-bubble {
+  position: absolute; left: 0; top: 0; max-width: 260px; min-width: 64px; padding: 10px 14px 11px; pointer-events: auto;
+  font: 500 1rem/1.35 var(--f-hand); color: var(--ink); background: var(--sheet);
+  border: 2px solid var(--ink); border-radius: 20px 24px 22px 18px / 22px 18px 24px 20px; box-shadow: 3px 4px 0 color-mix(in srgb, var(--ink) 16%, transparent);
+  transform-origin: var(--tail-x, 50%) 100%; animation: bubble-in .38s var(--ease-spring) both; overflow-wrap: anywhere;
+}
+.bk-bubble.out { animation: bubble-out .22s ease-in both; }
+.bk-bubble::after {
+  content: ''; position: absolute; bottom: -9px; left: calc(var(--tail-x, 50%) - 8px); width: 15px; height: 15px; background: var(--sheet);
+  border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg) skew(8deg, 8deg); border-bottom-right-radius: 4px;
+}
+.bk-bubble.below { transform-origin: var(--tail-x, 50%) 0; }
+.bk-bubble.below::after { bottom: auto; top: -9px; transform: rotate(225deg) skew(8deg, 8deg); }
+.bk-bubble .bk-menu { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+.bk-bubble .bk-menu button { font: 500 0.9rem/1.2 var(--f-ui); justify-content: flex-start; padding: 6px 10px; box-shadow: none; }
+.bk-bubble .w { display: inline-block; animation: word-in .3s var(--ease-out) both; }
+.bk-think { position: absolute; left: 0; top: 0; pointer-events: none; }
+.bk-think i { position: absolute; border-radius: 50%; background: var(--sheet); border: 2px solid var(--ink); animation: think 1.6s ease-in-out infinite; }
+@keyframes bubble-in { from { transform: scale(.4) rotate(-6deg); opacity: 0; } }
+@keyframes bubble-out { to { transform: scale(.7) translateY(6px); opacity: 0; } }
+@keyframes word-in { from { opacity: 0; transform: translateY(5px) rotate(-3deg); } }
+@keyframes think { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.bk-stolen { color: transparent !important; position: relative; text-shadow: none !important; }
+.bk-stolen::after {
+  content: attr(data-ch); position: absolute; left: 0; top: 0; color: color-mix(in srgb, var(--ink) 14%, transparent);
+  -webkit-text-stroke: 0.6px color-mix(in srgb, var(--ink) 38%, transparent); animation: ghost 2.4s ease-in-out infinite;
+}
+@keyframes ghost { 0%, 100% { opacity: .55; } 50% { opacity: .95; } }
+.bk-twist { display: inline-block; transition: transform .7s var(--ease-spring); transform-origin: 50% 65%; }
+.bk-wiggle { animation: wiggle .6s var(--ease-out); }
+@keyframes wiggle { 0%, 100% { transform: none; } 25% { transform: rotate(-4deg) translateY(-2px); } 55% { transform: rotate(3deg); } 80% { transform: rotate(-1deg); } }
+.bk-confetti { position: absolute; left: 0; top: 0; pointer-events: none; font: 400 18px/1 var(--f-display); will-change: transform, opacity; }
+.bk-face { display: inline-block; }
+.bk-face svg { width: 100%; height: 100%; display: block; }
+
+:root { --bk-line: #1e2028; --bk-limb: #1e2028; --bk-shadow: rgba(50, 32, 12, 0.22); }
+:root[data-theme="dark"] { --bk-limb: #e6dfcf; --bk-shadow: rgba(0, 0, 0, 0.55); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bk-limb: #e6dfcf; --bk-shadow: rgba(0, 0, 0, 0.55); } }
+.bk .ln { stroke: var(--bk-line); }
+.bk .limb { stroke: var(--bk-limb); fill: none; }
+.bk .shoe { fill: var(--bk-limb); }
+.bk .mitt { fill: var(--bk-limb); }
+.bk .cov, .bk-face .cov { fill: var(--bk-cover); }
+.bk .cov2, .bk-face .cov2 { fill: var(--bk-cover-2); }
+.bk .trim, .bk-face .trim { fill: var(--bk-trim); }
+.bk .pg, .bk-face .pg { fill: var(--bk-page); }
+.bk .frame, .bk-face .frame { fill: none; stroke: var(--bk-cover-2); }
+.bk .shadow { fill: var(--bk-shadow); }
+.bk-face .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: bk-blink 5.5s infinite; }
+@keyframes bk-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.12); } }
+.bk:focus-visible { outline: 2px dashed var(--blue); outline-offset: 4px; border-radius: 16px; }
+.bk-fly.plane svg { width: 46px; height: 30px; overflow: visible; }
+.bk-fly.z { font: 700 18px/1 var(--f-hand); color: var(--ink-3); }
+.bk-fly.dust { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--ink-3) 40%, transparent); }

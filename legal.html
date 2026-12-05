@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Recording, privacy and terms · LectureNotes</title>
+<style>
+@font-face { font-family: 'Young Serif'; src: url(assets/fonts/font-young.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Karla'; src: url(assets/fonts/font-karla.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+:root { --paper: #ece4d4; --sheet: #fffcf5; --ink: #20232c; --ink-2: #4a4e5b; --ink-3: #737682; --rule: #e6dcc9; --red: #c2452e; --hl: rgba(255, 220, 80, .4); color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --paper: #15130f; --sheet: #201d18; --ink: #eee7d8; --ink-2: #c2b9a8; --ink-3: #9a9284; --rule: #353028; --red: #ff8c6e; --hl: rgba(255, 210, 70, .2); color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 'Karla', system-ui, sans-serif; padding: 32px max(5vw, 16px) 64px; }
+main { max-width: 760px; margin: 0 auto; background: var(--sheet); border-radius: 6px; padding: clamp(22px, 5vw, 56px); box-shadow: 0 14px 30px -18px rgba(60, 40, 10, .45); }
+h1, h2 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 10px; }
+h2 { font-size: 1.7rem; margin: 48px 0 12px; padding-top: 18px; border-top: 1.5px solid var(--rule); }
+h3 { font-size: 1.1rem; margin: 26px 0 6px; }
+p, li { color: var(--ink-2); }
+strong { color: var(--ink); }
+nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 8px; font-weight: 700; }
+nav a { color: var(--red); }
+.summary { background: var(--hl); border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
+.summary p { margin: 0; color: var(--ink); }
+.muted { color: var(--ink-3); font-size: .92rem; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+th { color: var(--ink); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>Recording, privacy and terms</h1>
+<p class="muted">LectureNotes by Halflight · last updated 5 December 2026 · plain-language guidance, not legal advice</p>
+<nav aria-label="On this page"><a href="#recording">Recording and consent</a><a href="#privacy">Privacy</a><a href="#terms">Terms of use</a><a href="#credits">Credits</a></nav>
+
+<section id="recording">
+<h2>Recording and consent</h2>
+<div class="summary"><p><strong>Short version:</strong> ask before you record. Follow your university's rules for recording lectures, and in meetings make sure everyone knows and agrees. Keep recordings and notes of other people's words for your own study unless they say you may share them.</p></div>
+
+<h3>Lectures</h3>
+<ul>
+<li><strong>Check your institution's policy.</strong> Many universities allow students to record lectures for personal study; some require the lecturer's permission, and some ban it in certain classes. Students with an accessibility arrangement are often allowed to record.</li>
+<li><strong>If in doubt, ask the lecturer.</strong> A quick "Is it OK if I record this for my notes?" covers most situations.</li>
+<li><strong>Lecture material can be protected.</strong> Slides, explanations and recordings may be the lecturer's or the institution's copyright. Use your recordings and notes for your own study.</li>
+</ul>
+
+<h3>Meetings and conversations</h3>
+<ul>
+<li><strong>Tell everyone at the start</strong> that you are recording and that the app writes a transcript and minutes, and get their agreement. LectureNotes asks you to confirm this before every meeting recording.</li>
+<li><strong>Offer to pause</strong> for anything someone does not want recorded. The Pause button stops capture straight away.</li>
+</ul>
+
+<h3>The law differs from place to place</h3>
+<p>Some places allow a recording when one person in the conversation agrees to it (often called one-party consent). Others require everyone's agreement (all-party consent), for example several US states including California, Florida, Illinois, Maryland, Massachusetts, Pennsylvania and Washington. In the EU and UK, a recording of identifiable people is personal data under data-protection law (GDPR): keeping it purely for your own personal use is generally allowed, but sharing it is not. Rules change and have exceptions, so check what applies where you are.</p>
+
+<h3>What the app does to help</h3>
+<ul>
+<li>It asks you to confirm you have permission before you record (every time for meetings).</li>
+<li>It shows that a recording is running, in the header of every page.</li>
+<li>It lets you keep as little as possible: audio can be deleted while recording, once everything is generated, or after 7 or 30 days. The transcript and notes are kept.</li>
+<li>Everything stays on your computer. Nothing is uploaded.</li>
+</ul>
+</section>
+
+<section id="privacy">
+<h2>Privacy</h2>
+<div class="summary"><p><strong>Short version:</strong> LectureNotes runs on your own computer. There is no account, no tracking and no server of ours. Your recordings, transcripts and notes never leave your device unless you export or share them yourself.</p></div>
+
+<h3>What is stored, and where</h3>
+<div class="scroll"><table>
+<thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">How to delete it</th></tr></thead>
+<tbody>
+<tr><td>Recording audio</td><td>Your library folder (default: LectureNotes in your home folder)</td><td>Automatic, by your "Recording audio" setting; or a lecture's More menu, Delete the recording audio</td></tr>
+<tr><td>Transcripts, notes, quizzes, flashcards, answers</td><td>Same folder</td><td>Delete the lecture, or Settings, Privacy, Delete everything</td></tr>
+<tr><td>Terms the speech engine learned for a course</td><td>Same folder (courses)</td><td>Settings, Privacy, Delete everything</td></tr>
+<tr><td>Speech and notes models</td><td>The model cache on your computer</td><td>Delete the folder; they hold no personal data</td></tr>
+</tbody></table></div>
+
+<h3>Network</h3>
+<ul>
+<li>The app listens only on your own computer (127.0.0.1) and makes no requests to the internet while you use it.</li>
+<li>The one-time model download comes from Hugging Face, which, like any website, sees your IP address when you download.</li>
+<li>No analytics, no crash reports, no advertising, no data sales. Recordings are never used to train any model.</li>
+</ul>
+
+<h3>Phone mode</h3>
+<ul>
+<li>Only when you turn it on, the app opens an encrypted connection on your local Wi-Fi so a phone or iPad can be the microphone.</li>
+<li>A phone must scan the QR code on your computer to pair; other devices on the network are refused.</li>
+<li>Audio goes from the phone to your computer only. The phone holds only the last few seconds in memory until the computer confirms it, and keeps nothing afterwards.</li>
+<li>Phone mode turns itself off after 3 hours (never during a recording), and turning it off disconnects every phone.</li>
+</ul>
+
+<h3>Deleting</h3>
+<p>Deleted audio is overwritten with zeros, then removed. On SSDs and some file systems a copy can survive inside the drive, so for full protection turn on disk encryption (BitLocker on Windows, FileVault on macOS, LUKS on Linux).</p>
+
+<h3>The website</h3>
+<p>The LectureNotes website is a static page: no account, no cookies of ours, no analytics. The company hosting it may keep standard server logs, such as IP addresses.</p>
+</section>
+
+<section id="terms">
+<h2>Terms of use</h2>
+<div class="summary"><p><strong>Short version:</strong> LectureNotes is free. Use it lawfully and fairly, check what the AI writes against the lecture, and know that it comes without guarantees.</p></div>
+<ol>
+<li><strong>Free to use.</strong> You may download and use LectureNotes free of charge for any lawful purpose, including study and work. Halflight keeps the rights to the LectureNotes code, name and Bookie; you may not sell LectureNotes or pass it off as your own.</li>
+<li><strong>Your recordings are yours, and so is the responsibility.</strong> You are responsible for having permission to record, for following the law and your institution's rules, and for how you use and share recordings, transcripts and notes.</li>
+<li><strong>Don't use it to record people secretly</strong>, to harass anyone, or to break copyright.</li>
+<li><strong>AI can be wrong.</strong> Transcripts, notes, summaries, quizzes and answers are generated automatically and can contain mistakes. Points the model added on its own are labelled AI, and every line links back to the moment it was said: check anything important against the lecture.</li>
+<li><strong>No warranty.</strong> LectureNotes is provided "as is", without warranties of any kind, to the extent the law allows. Keep your own copies of anything important.</li>
+<li><strong>Limitation of liability.</strong> To the extent the law allows, Halflight is not liable for indirect or consequential losses, or for lost recordings or data, arising from the use of LectureNotes. Nothing here limits rights you have under consumer law that cannot be limited.</li>
+<li><strong>Third-party components</strong> (speech and language models, libraries, fonts) are used under their own licences, listed below and in LICENSES.md in the source download.</li>
+<li><strong>Changes.</strong> These terms may be updated with new versions; the date at the top shows the latest change.</li>
+</ol>
+<p>Questions: @count_halflight.</p>
+</section>
+
+<section id="credits">
+<h2>Credits</h2>
+<ul>
+<li>Parakeet-TDT 0.6B v2 speech model © NVIDIA, CC-BY-4.0.</li>
+<li>TitaNet-L speaker embedding © NVIDIA, CC-BY-4.0 (telling meeting speakers apart).</li>
+<li>pyannote segmentation-3.0 © CNRS, MIT. bge-reranker-base © BAAI, MIT.</li>
+<li>Qwen3.5 language models © Alibaba Cloud, Apache-2.0, run with llama.cpp (MIT).</li>
+<li>Whisper © OpenAI, MIT (optional languages). wordfreq data © Robyn Speer et al., CC-BY-SA-4.0.</li>
+<li>Fonts: Young Serif, Karla, Alegreya, Kalam, Patrick Hand, SIL Open Font License.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

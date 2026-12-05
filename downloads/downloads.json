@@ -1,0 +1,23 @@
+{
+ "version": "0.1.0",
+ "files": [
+  {
+   "name": "LectureNotes-0.1.0-windows.zip",
+   "os": "windows",
+   "size": 684302,
+   "sha256": "8659dcb267951e9f7ab46fd35e6cc4743c96372d39261551aeca53b62a100a96"
+  },
+  {
+   "name": "LectureNotes-0.1.0-macos.zip",
+   "os": "macos",
+   "size": 684269,
+   "sha256": "9cd5ff9d4bdfebad836e7abd9ff0954d13cf511e31e400210d2addb52f6dff0a"
+  },
+  {
+   "name": "LectureNotes-0.1.0-linux.zip",
+   "os": "linux",
+   "size": 684299,
+   "sha256": "45f1bc20ab8643c762357f873d1735ab1d28cee3247a703c20a4b14de2f97a5c"
+  }
+ ]
+}
