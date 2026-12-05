@@ -657,7 +657,11 @@ window.BOOKIE_CONFIG = {
   const saver = window.claude && window.claude.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
   function renderDownloads(meta) {
     const box = $('#downloads');
-    box.innerHTML = meta.files.filter((f) => OS[f.os]).map((f) => {
+    const phoneCard = `<div class="sheet dl"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.8h7A1.7 1.7 0 0 1 17.2 4.5v15a1.7 1.7 0 0 1-1.7 1.7h-7a1.7 1.7 0 0 1-1.7-1.7v-15A1.7 1.7 0 0 1 8.5 2.8Z M10.8 18.2h2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><h3>Phone &amp; tablet</h3>
+        <p class="meta">iPhone, iPad, Android · no download needed</p>
+        <p class="meta">Install the app on your computer, then scan its QR code with your phone or tablet to use it as the microphone. The computer writes the notes.</p>
+        <a class="btn" href="#phone">How it works</a><p class="msg"></p></div>`;
+    box.innerHTML = phoneCard + meta.files.filter((f) => OS[f.os]).map((f) => {
       const [label, sub, path] = OS[f.os];
       const size = f.size ? `${(f.size / 1e6).toFixed(1)} MB` : '';
       return `<div class="sheet dl"><svg class="os" viewBox="0 0 24 24" aria-hidden="true">${path}</svg><h3>${esc(label)}</h3>
