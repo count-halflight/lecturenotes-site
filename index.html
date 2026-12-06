@@ -674,8 +674,9 @@ addEventListener('DOMContentLoaded', () => {
   // ---------- scrolling: wheel and trackpad glide, and magnets ----------
   // Wheel and trackpad scrolling is moved from here, in the same frame as the scenes it drives, so slow scrolls stay
   // smooth instead of the scenes trailing the page by a frame; each gesture also travels further than the system
-  // default (WHEEL). Magnets sit on the views worth stopping at: the top, the statement fully lit, each tour chapter,
-  // each page of the gallery, the phone drawing finished, the top of every section. Like a speedcube's, they finish a
+  // default (WHEEL). Magnets sit only on views a scene steps through: the top, the statement fully lit, each tour
+  // chapter, each page of the gallery, the phone drawing finished. Reading sections get none: a stop there pulls the
+  // reader off the line they are on, or skips the end of a section. Like a speedcube's, they finish a
   // move: a gesture that ends within PULL of the next magnet in its direction settles onto it, and one that overshoots a
   // magnet it crossed by less than BACK eases back. Anything else stays where it was left, so small steps never get undone. Touch,
   // keyboard and scrollbar scrolling stay native and get the same magnets when they stop. Off for reduced motion.
@@ -695,9 +696,8 @@ addEventListener('DOMContentLoaded', () => {
         if (dist > 0) for (const f of track.querySelectorAll('figure')) out.push(top + clamp01((f.offsetLeft + f.offsetWidth / 2 - innerWidth / 2) / dist) * run);
       } else out.push(top + run);   // reveals (the statement, the phone): where they are complete
     }
-    for (const b of $$('main > .block, .footer')) { const top = docY(b), h = b.offsetHeight; out.push(top); if (h > vh * 1.05) out.push(top + h - vh); }
     const end = maxY();
-    return out.map((y) => Math.max(0, Math.min(end, Math.round(y))));
+    return [...new Set(out.map((y) => Math.max(0, Math.min(end, Math.round(y)))))];
   }
   function stop() { cancelAnimationFrame(sraf); sraf = 0; sLast = 0; }
   function glide(now) {
