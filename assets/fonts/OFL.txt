@@ -1,9 +1,12 @@
-Fonts bundled with LectureNotes (static/font-*.woff2), each licensed under the SIL Open Font License 1.1 (text below).
-Files are the Latin / Latin-Extended web subsets published by Fontsource (npm @fontsource/* and @fontsource-variable/*, v5.3).
+Fonts on the LectureNotes website (site/assets/fonts/font-*.woff2), each licensed under the SIL Open Font License 1.1
+(text below).
 
-font-young*.woff2: Young Serif. Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)
-font-karla*.woff2: Karla. Copyright 2019 The Karla Project Authors (https://github.com/googlefonts/karla)
-font-alegreya*.woff2: Alegreya. Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
+font-newsreader*.woff2: Newsreader. Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
+font-hanken*.woff2: Hanken Grotesk. Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+  Both are the upright Latin web subsets served by Google Fonts (variable weight; Newsreader also variable optical size).
+
+Copied from the app (Fontsource Latin / Latin-Extended web subsets, v5.3):
+font-young.woff2: Young Serif. Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)
 font-kalam*.woff2: Kalam. Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
 font-patrick*.woff2: Patrick Hand. Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
 

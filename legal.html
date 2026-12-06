@@ -1,37 +1,62 @@
 <!doctype html>
-<html lang="en">
+<!-- Built by site/tools/build_site.py from this template (site/tools/legal_template.html) and the text inside
+     the main element of app/src/lecturenotes/static/legal.html. Edit those two files, not site/legal.html. -->
+<html lang="en" data-tone="cream">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Recording, privacy and terms · LectureNotes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='2' y='2' width='30' height='30' rx='5' fill='%23d4553d' stroke='%231e2028' stroke-width='2'/%3E%3Cellipse cx='13' cy='15' rx='2.4' ry='3.1' fill='%231e2028'/%3E%3Cellipse cx='23' cy='15' rx='2.4' ry='3.1' fill='%231e2028'/%3E%3Cpath d='M14.5 22q3.5 3 7 0' stroke='%231e2028' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/glass.js" defer></script>
 <style>
-@font-face { font-family: 'Young Serif'; src: url(assets/fonts/font-young.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: 'Karla'; src: url(assets/fonts/font-karla.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
-:root { --paper: #ece4d4; --sheet: #fffcf5; --ink: #20232c; --ink-2: #4a4e5b; --ink-3: #737682; --rule: #e6dcc9; --red: #c2452e; --hl: rgba(255, 220, 80, .4); color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --paper: #15130f; --sheet: #201d18; --ink: #eee7d8; --ink-2: #c2b9a8; --ink-3: #9a9284; --rule: #353028; --red: #ff8c6e; --hl: rgba(255, 210, 70, .2); color-scheme: dark; } }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 'Karla', system-ui, sans-serif; padding: 32px max(5vw, 16px) 64px; }
-main { max-width: 760px; margin: 0 auto; background: var(--sheet); border-radius: 6px; padding: clamp(22px, 5vw, 56px); box-shadow: 0 14px 30px -18px rgba(60, 40, 10, .45); }
-h1, h2 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
-h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 10px; }
-h2 { font-size: 1.7rem; margin: 48px 0 12px; padding-top: 18px; border-top: 1.5px solid var(--rule); }
-h3 { font-size: 1.1rem; margin: 26px 0 6px; }
-p, li { color: var(--ink-2); }
-strong { color: var(--ink); }
-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 8px; font-weight: 700; }
-nav a { color: var(--red); }
-.summary { background: var(--hl); border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
-.summary p { margin: 0; color: var(--ink); }
-.muted { color: var(--ink-3); font-size: .92rem; }
-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .95rem; }
-th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
-th { color: var(--ink); }
-.scroll { overflow-x: auto; }
+/* Long-form reading on the site's tokens. The text comes from the app and is not edited here, so these rules
+   target its plain elements: h1, the .muted meta line, the on-this-page nav, section[id], h2, h3, .summary,
+   lists and tables. */
+.doc { padding-block: clamp(120px, 12vw, 150px) clamp(72px, 9vw, 128px); font-size: 17px; line-height: 1.6; text-align: left; }
+.doc h1 { font-family: var(--f-display); font-size: clamp(38px, 5.6vw, 56px); line-height: 1.06; letter-spacing: -0.024em; text-wrap: balance; }
+.doc h2 { margin-top: clamp(56px, 7vw, 80px); font-family: var(--f-display); font-size: clamp(28px, 3.2vw, 36px); line-height: 1.12; letter-spacing: -0.016em; text-wrap: balance; }
+.doc h3 { margin-top: 36px; }
+.doc p, .doc ul, .doc ol { margin-top: 14px; color: var(--ink-2); text-wrap: pretty; }
+.doc ul, .doc ol { padding-left: 1.3em; margin-bottom: 0; }
+.doc li + li { margin-top: 8px; }
+.doc li::marker { color: var(--ink-3); }
+.doc h2 + *, .doc h3 + * { margin-top: 12px; }
+.doc strong { color: var(--ink); font-weight: 600; }
+.doc .muted { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--ink-3); }
+
+.doc nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.doc nav a { display: inline-flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 600; }
+
+/* .summary holds each section's short version */
+.doc .summary { margin-top: 20px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--r-3); }
+.doc .summary p { margin: 0; color: var(--ink); }
+
+.doc .scroll { overflow-x: auto; margin-top: 16px; }
+.doc table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 13px 16px 13px 0; border-top: 1px solid var(--line); }
+.doc tr:last-child th, .doc tr:last-child td { border-bottom: 1px solid var(--line); }
+.doc thead th { border-top: 0; padding-top: 0; font-size: 14px; font-weight: 600; color: var(--ink-3); }
+.doc td { color: var(--ink-2); }
+.doc td:first-child { color: var(--ink); font-weight: 600; }
+
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="bar glass" data-glass data-bezel="16">
+    <a class="brand" href="./" aria-label="LectureNotes home">
+      <svg viewBox="0 0 36 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="4" fill="var(--bk-cover)" stroke="#1e2028" stroke-width="1.8"/><rect x="3" y="3" width="3.6" height="28" fill="var(--bk-cover-2)"/><rect x="31" y="4" width="3.4" height="26" rx="1" fill="var(--bk-page)" stroke="#1e2028" stroke-width="1.2"/><ellipse cx="13" cy="15" rx="2.2" ry="2.9" fill="#1e2028"/><ellipse cx="23" cy="15" rx="2.2" ry="2.9" fill="#1e2028"/><path d="M15 22q3 2.6 6 0" stroke="#1e2028" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <span>LectureNotes</span>
+    </a>
+    <a class="btn btn-primary btn-small" href="./#get">Download</a>
+  </div>
+</header>
+
+<main id="main" class="wrap-text doc">
 <h1>Recording, privacy and terms</h1>
 <p class="muted">LectureNotes by Halflight · last updated 5 December 2026 · plain-language guidance, not legal advice</p>
 <nav aria-label="On this page"><a href="#recording">Recording and consent</a><a href="#privacy">Privacy</a><a href="#terms">Terms of use</a><a href="#credits">Credits</a></nav>
@@ -129,5 +154,16 @@ th { color: var(--ink); }
 </ul>
 </section>
 </main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="LectureNotes home">
+      <svg viewBox="0 0 36 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="4" fill="var(--bk-cover)" stroke="#1e2028" stroke-width="1.8"/><rect x="3" y="3" width="3.6" height="28" fill="var(--bk-cover-2)"/><rect x="31" y="4" width="3.4" height="26" rx="1" fill="var(--bk-page)" stroke="#1e2028" stroke-width="1.2"/><ellipse cx="13" cy="15" rx="2.2" ry="2.9" fill="#1e2028"/><ellipse cx="23" cy="15" rx="2.2" ry="2.9" fill="#1e2028"/><path d="M15 22q3 2.6 6 0" stroke="#1e2028" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <span>LectureNotes</span>
+    </a>
+    <nav class="links" aria-label="More"><a href="./">The app</a><a href="web/">In the browser</a></nav>
+    <p class="legal">Made by Halflight. Updates: @count_halflight</p>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,569 +1,367 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tone="tomato">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>LectureNotes by Halflight</title>
-<meta name="description" content="Record a lecture, get proper notes: pages with tables, concept maps, flashcards and a quiz, and Bookie, who answers questions about it. Free. Runs on your own computer.">
+<title>LectureNotes: proper notes from every lecture</title>
+<meta name="description" content="Record a lecture and get proper notes: pages with tables, concept maps, flashcards and a quiz, and Bookie, who answers questions about it. Free for Windows, macOS and Linux. Runs on your own computer.">
+<link rel="canonical" href="https://count-halflight.github.io/lecturenotes-site/">
+<meta name="theme-color" content="#f0532f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LectureNotes">
 <meta property="og:title" content="LectureNotes by Halflight">
-<meta property="og:description" content="Lectures in. Proper notes out. Free, and it never leaves your laptop.">
-<meta property="og:image" content="assets/poster.jpg">
+<meta property="og:description" content="Proper notes from every lecture, made on your own laptop. Free, and the recording never leaves it.">
+<meta property="og:url" content="https://count-halflight.github.io/lecturenotes-site/">
+<meta property="og:image" content="https://count-halflight.github.io/lecturenotes-site/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='2' y='2' width='30' height='30' rx='5' fill='%23d4553d' stroke='%231e2028' stroke-width='2'/%3E%3Crect x='3' y='3' width='4' height='28' fill='%23a93d2a'/%3E%3Cellipse cx='13' cy='15' rx='2.4' ry='3.1' fill='%231e2028'/%3E%3Cellipse cx='23' cy='15' rx='2.4' ry='3.1' fill='%231e2028'/%3E%3Cpath d='M14.5 22q3.5 3 7 0' stroke='%231e2028' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/font-young.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/font-karla.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/font-newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/font-hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/bookie.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LectureNotes", "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Windows, macOS, Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+ "publisher": {"@type": "Organization", "name": "Halflight"}, "url": "https://count-halflight.github.io/lecturenotes-site/"}
+</script>
+<script>
+  // scenes pin and animate only with scripts on and motion allowed; without either the page reads top to bottom
+  document.documentElement.classList.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('pin');
+</script>
 <style>
-/* VOICE occasion: a product page for students, warm and a little mischievous
-   IDEA a student's desk: one sheet of real paper you can cut, notebook pages with tabs, a book who lives in the corner
-   PICTURE the real app, recorded, playing in a laptop on the desk; later a stack of real note pages
-   COLOUR desk paper ground, ink, pencil red as the lead, highlighter yellow and fountain blue as working colours
-   TYPE Young Serif display + Karla text, Kalam for handwritten margin notes (the app's own faces)
-   LAYOUT laptop: headline left, laptop right; phone: headline, laptop, buttons */
-@font-face { font-family: 'Young Serif'; src: url(assets/fonts/font-young.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: 'Karla'; src: url(assets/fonts/font-karla.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: 'Kalam'; src: url(assets/fonts/font-kalam-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Kalam'; src: url(assets/fonts/font-kalam-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Patrick Hand'; src: url(assets/fonts/font-patrick.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: 'Alegreya'; src: url(assets/fonts/font-alegreya.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
-:root {
-  color-scheme: light;
-  --paper: #ece4d4; --paper-dot: rgba(70, 52, 28, 0.15);
-  --sheet: #fffcf5; --sheet-2: #f7f1e5; --sheet-3: #f1e9da; --rule: #e6dcc9; --rule-2: #d3c6ad;
-  --ink: #20232c; --ink-2: #4a4e5b; --ink-3: #737682; --ink-inv: #fffcf5;
-  --red: #c2452e; --red-wash: #fbe8e3; --blue: #2a55a5; --blue-wash: #e8eefa; --green: #3b7848; --green-wash: #e5f1e3;
-  --amber: #a86d12; --hl: rgba(255, 220, 80, 0.62); --hl-soft: rgba(255, 220, 80, 0.32);
-  --bk-cover: #d4553d; --bk-cover-2: #a93d2a; --bk-trim: #f0b43c; --bk-page: #fbf3df;
-  --f-display: 'Young Serif', Georgia, serif; --f-ui: 'Karla', ui-sans-serif, system-ui, sans-serif;
-  --f-hand: 'Patrick Hand', 'Segoe Print', cursive; --f-notes: 'Kalam', 'Segoe Print', cursive; --f-text: 'Alegreya', Georgia, serif;
-  --ease-out: cubic-bezier(.2, .8, .2, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
-  --gut: max(5vw, 16px, env(safe-area-inset-left, 0px)); --gut-r: max(5vw, 16px, env(safe-area-inset-right, 0px));
+/* ---------- scenes ----------
+   A scene is a tall section whose stage sticks to the screen while --p (set by the script) runs from 0 to 1.
+   --len is how many extra screens of scrolling the scene lasts. */
+.stage { position: relative; display: grid; place-items: center; padding: clamp(110px, 14vw, 170px) 0; }
+.pin .scene { height: calc(100vh + var(--len, 1) * 100vh); }
+.pin .stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
+.block { position: relative; padding: clamp(120px, 15vw, 190px) var(--gut); }
+.js .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+.js .rv.in { opacity: 1; transform: none; }
+
+/* ---------- hero ---------- */
+.hero { --len: .75; }
+.hero .stage { min-height: 100svh; }
+.hero-copy { position: relative; z-index: 2; padding: 0 var(--gut); transform: translateY(calc(var(--p, 0) * -14vh)) scale(calc(1 - var(--p, 0) * .2)); opacity: calc(1 - var(--p, 0) * 1.7); }
+.hero .tagline { margin-top: clamp(16px, 2.2vw, 28px); }
+.hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+.hero .fine { margin-top: 20px; color: var(--fg-2); }
+.float { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.float img {
+  position: absolute; width: var(--w); height: auto; border-radius: var(--r-2); background: #fff;
+  box-shadow: 0 2px 4px rgba(60, 14, 0, .18), 0 34px 60px -26px rgba(60, 14, 0, .6);
+  transform: translate(calc(var(--mx, 0) * var(--d) * 34px + var(--p, 0) * var(--fx) * 1vw), calc(var(--my, 0) * var(--d) * 34px + var(--p, 0) * var(--fy) * 1vh)) rotate(var(--r)) scale(calc(1 + var(--p, 0) * .4));
+  opacity: calc(1 - var(--p, 0) * 1.2);
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #15130f; --paper-dot: rgba(255, 236, 200, 0.075);
-  --sheet: #201d18; --sheet-2: #26231d; --sheet-3: #2d2922; --rule: #353028; --rule-2: #4a4337;
-  --ink: #eee7d8; --ink-2: #c2b9a8; --ink-3: #9a9284; --ink-inv: #15130f;
-  --red: #ff8c6e; --red-wash: rgba(255, 120, 90, 0.13); --blue: #96b5ff; --blue-wash: rgba(120, 160, 255, 0.13); --green: #8fd29c; --green-wash: rgba(120, 200, 140, 0.13);
-  --amber: #f0c060; --hl: rgba(255, 210, 70, 0.30); --hl-soft: rgba(255, 210, 70, 0.16);
-  --bk-cover: #d65c44; --bk-cover-2: #9c3826; --bk-page: #efe3c6;
+.float .f1 { --w: clamp(120px, 17vw, 270px); left: 5vw; top: 13vh; --r: -9deg; --d: 1.5; --fx: -40; --fy: -30; }
+.float .f2 { --w: clamp(110px, 15vw, 240px); right: 6vw; top: 15vh; --r: 8deg; --d: 1.1; --fx: 40; --fy: -26; }
+.float .f3 { --w: clamp(190px, 25vw, 400px); left: 8vw; bottom: 7vh; --r: 4deg; --d: .7; --fx: -36; --fy: 34; border-radius: var(--r-1); }
+.float .f4 { --w: clamp(110px, 14vw, 230px); right: 9vw; bottom: 7vh; --r: -6deg; --d: 1.9; --fx: 38; --fy: 36; }
+.lens { position: absolute; z-index: 3; left: 0; top: 0; width: 210px; height: 210px; margin: -105px 0 0 -105px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease-out); background: rgba(255, 255, 255, .04); }
+.lens.on { opacity: 1; }
+html:not(.lg-refract) .lens { -webkit-backdrop-filter: saturate(150%) brightness(1.06); backdrop-filter: saturate(150%) brightness(1.06); }
+@media (max-width: 700px) {
+  .float .f1 { left: -4vw; top: 11vh; } .float .f2 { right: -5vw; top: 13vh; }
+  .float .f3 { left: -10vw; bottom: 9vh; } .float .f4 { right: -6vw; bottom: 8vh; }
+  .lens { width: 150px; height: 150px; margin: -75px 0 0 -75px; }
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper: #15130f; --paper-dot: rgba(255, 236, 200, 0.075);
-    --sheet: #201d18; --sheet-2: #26231d; --sheet-3: #2d2922; --rule: #353028; --rule-2: #4a4337;
-    --ink: #eee7d8; --ink-2: #c2b9a8; --ink-3: #9a9284; --ink-inv: #15130f;
-    --red: #ff8c6e; --red-wash: rgba(255, 120, 90, 0.13); --blue: #96b5ff; --blue-wash: rgba(120, 160, 255, 0.13); --green: #8fd29c; --green-wash: rgba(120, 200, 140, 0.13);
-    --amber: #f0c060; --hl: rgba(255, 210, 70, 0.30); --hl-soft: rgba(255, 210, 70, 0.16);
-    --bk-cover: #d65c44; --bk-cover-2: #9c3826; --bk-page: #efe3c6;
-  }
-}
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: clip; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--f-ui); overflow-x: clip; -webkit-font-smoothing: antialiased; }
-#paper { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; display: block; }
-main, footer, .tape { position: relative; z-index: 1; }
-body.has-paper { background: transparent; }
-a { color: inherit; }
-img, video { max-width: 100%; height: auto; display: block; }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 400; line-height: 1.06; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
-h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
-h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; }
-p { margin: 0; }
-.wrap { max-width: 1240px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut-r); }
-.band { padding-block: clamp(56px, 8vw, 112px); }
-.hand { font-family: var(--f-notes); color: var(--red); font-size: 1.15rem; line-height: 1.25; }
-.btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 20px; border-radius: 12px 14px 13px 15px / 14px 12px 15px 13px; border: 2px solid var(--ink); background: var(--sheet); color: var(--ink);
-  font: 700 1rem/1 var(--f-ui); text-decoration: none; cursor: pointer; box-shadow: 3px 4px 0 var(--ink); transition: transform .15s var(--ease-out), box-shadow .15s var(--ease-out); }
-.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 var(--ink); }
-.btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-.btn.ink { background: var(--ink); color: var(--ink-inv); box-shadow: 3px 4px 0 var(--red); }
-.btn.ink:hover { box-shadow: 4px 5px 0 var(--red); }
-.btn svg { width: 18px; height: 18px; flex: none; }
-.btn:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.sheet { background: var(--sheet); border-radius: 4px 4px 8px 8px; box-shadow: 0 1px 2px rgba(60, 40, 10, .08), 0 14px 30px -18px rgba(60, 40, 10, .45); }
 
-/* top bar */
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: color-mix(in srgb, var(--paper) 96%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--rule-2) 60%, transparent); }
-.top .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 400 1.35rem/1 var(--f-display); letter-spacing: -0.02em; white-space: nowrap; }
-.brand i { font-style: normal; color: var(--red); }
-.brand svg { width: 32px; height: 30px; flex: none; }
-.top nav { display: flex; gap: 22px; margin-left: auto; font-weight: 600; font-size: .95rem; }
-.top nav a { text-decoration: none; color: var(--ink-2); }
-.top nav a:hover { color: var(--ink); text-decoration: underline 2px var(--red); text-underline-offset: 6px; }
-.top .btn { padding: 9px 14px; font-size: .92rem; box-shadow: 2px 3px 0 var(--red); white-space: nowrap; }
-.theme { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--rule-2); background: var(--sheet); color: var(--ink); cursor: pointer; }
-.theme svg { width: 18px; height: 18px; }
+/* ---------- statement ---------- */
+.say { --len: 1.2; }
+.statement { max-width: 14em; padding: 0 var(--gut); font: 400 clamp(36px, 5.6vw, 84px)/1.06 var(--f-display); letter-spacing: -0.03em; text-wrap: balance; }
+.statement .w { opacity: clamp(.14, calc(var(--p, 1) * 1.4 * var(--n) - var(--i)), 1); }
 
-/* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding-block: clamp(36px, 6vw, 84px) clamp(48px, 6vw, 80px); }
-.hero h1 { font-size: clamp(2.6rem, 4.7vw, 4.4rem); }
-.hero h1 .u { position: relative; white-space: nowrap; }
-.hero h1 .u svg { position: absolute; left: -2%; bottom: -0.16em; width: 104%; height: 0.3em; overflow: visible; }
-.hero h1 .u path { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 1.1s .5s var(--ease-out) forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.lede { margin-top: 22px; font-size: 1.16rem; color: var(--ink-2); max-width: 34em; }
-.cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 26px; padding: 0; list-style: none; font-weight: 600; font-size: .95rem; color: var(--ink-2); }
-.facts li { display: flex; align-items: center; gap: 7px; }
-.facts svg { width: 17px; height: 17px; color: var(--green); flex: none; }
-.laptop { position: relative; }
-.screen { position: relative; background: #1e2028; border-radius: 16px 16px 6px 6px; padding: 12px 12px 14px; box-shadow: 0 30px 60px -30px rgba(30, 20, 5, .6); }
-.screen video, .screen img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; background: #fffcf5; }
-.base { height: 16px; margin: 0 -5%; background: linear-gradient(#cfc6b4, #a89f8d); border-radius: 0 0 18px 18px; position: relative; }
-.base::before { content: ''; position: absolute; left: 50%; top: 0; width: 18%; height: 6px; transform: translateX(-50%); background: #958c7a; border-radius: 0 0 8px 8px; }
-.laptop .note { position: absolute; left: -14px; bottom: -64px; display: flex; gap: 6px; align-items: flex-end; transform: rotate(-3deg); }
-.laptop .note svg { width: 54px; height: 48px; color: var(--red); }
-.play-state { position: absolute; right: 22px; top: 22px; display: flex; gap: 6px; }
-.play-state button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(30, 32, 40, .7); color: #fff; display: grid; place-items: center; cursor: pointer; }
-.play-state svg { width: 15px; height: 15px; }
+/* ---------- tour ---------- */
+.tour { --len: 4.4; }
+.tour .stage { align-content: center; gap: clamp(14px, 2.6vh, 28px); }
+.pin .tour .stage { padding: 78px 0 18px; }
+.frame { width: min(92vw, 1040px, (100svh - 390px) * 1.6); padding: 9px; border-radius: var(--r-4); }
+.pin .frame { transform: scale(calc(.84 + .16 * min(1, var(--p, 0) * 9))); }
+.frame video { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: calc(var(--r-4) - 9px); background: #000; object-fit: cover; }
+.ch-titles { position: relative; width: 100%; height: 1.3em; font: 400 clamp(26px, 3vw, 38px)/1.2 var(--f-display); letter-spacing: -0.018em; }
+.ch-titles span { position: absolute; inset: 0; opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+.ch-titles span.on { opacity: 1; transform: none; }
+.ch-titles span.gone { transform: translateY(-16px); }
+.segs { display: flex; gap: 6px; width: min(86vw, 520px); }
+.segs button { flex: 1; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.segs i { position: relative; display: block; height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--fg) 24%, transparent); }
+.segs i::after { content: ''; position: absolute; inset: 0; background: var(--fg); transform: scaleX(var(--f, 0)); transform-origin: left; }
+.segs button:hover i { background: color-mix(in srgb, var(--fg) 42%, transparent); }
 
-/* tape strip */
-.tape { overflow: hidden; padding-block: 14px; background: var(--ink); color: var(--ink-inv); transform: rotate(-1.2deg) scaleX(1.03); margin: 10px 0 0; }
-.tape-in { display: flex; gap: 38px; width: max-content; animation: slide 46s linear infinite; font: 400 1.3rem/1 var(--f-display); white-space: nowrap; }
-.tape-in span::after { content: '✳'; margin-left: 38px; color: var(--bk-trim); font-size: 1rem; vertical-align: 3px; }
-@keyframes slide { to { transform: translateX(-50%); } }
+/* ---------- pages: a gallery that moves sideways as you scroll down ---------- */
+.pages .stage { place-items: center start; }
+html:not(.pin) .pages .stage { overflow-x: auto; scroll-snap-type: x mandatory; place-items: center start; }
+html:not(.pin) .track > * { scroll-snap-align: center; }
+.track { display: flex; align-items: center; gap: clamp(28px, 5vw, 80px); width: max-content; padding: 0 max(var(--gut), 9vw); }
+.pin .hero-copy, .pin .float img { will-change: transform, opacity; }
+.pin .track { transform: translateX(calc(var(--p, 0) * var(--dist, 0px) * -1)); will-change: transform; }
+.track .intro, .track .outro { width: min(80vw, 520px); }
+.track .intro .lead { margin-top: 18px; }
+.track figure { perspective: 1000px; }
+.track .tilt { transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)); transition: transform .6s var(--ease-out); }
+.track img { display: block; height: min(62svh, 620px, 108vw); width: auto; aspect-ratio: 900 / 1125; border-radius: var(--r-2); background: #fff; box-shadow: 0 2px 4px rgba(70, 40, 0, .16), 0 40px 70px -30px rgba(70, 40, 0, .55); }
+.track figcaption { margin-top: 18px; font-weight: 600; }
 
-/* tour: sticky video beside the chapters */
-.tour-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 44px; }
-.tour-head p { color: var(--ink-2); font-size: 1.08rem; }
-.tour { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 60px); align-items: start; }
-.chapters { display: flex; flex-direction: column; gap: 22px; padding-bottom: 30vh; }
-.ch { position: relative; padding: 24px 26px 24px 70px; border: 2px solid transparent; transition: border-color .3s, transform .3s var(--ease-out), opacity .3s; opacity: .62; cursor: pointer; }
-.ch.on { border-color: var(--ink); opacity: 1; transform: translateX(6px); }
-.ch .n { position: absolute; left: 22px; top: 22px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--sheet-3); font: 700 .9rem/1 var(--f-ui); color: var(--ink-2); }
-.ch.on .n { background: var(--red); color: #fff; }
-.ch p { margin-top: 8px; color: var(--ink-2); font-size: 1rem; }
-.ch .hand { margin-top: 10px; font-size: 1.05rem; }
-.player { position: sticky; top: 96px; }
-.player .screen { padding: 10px; border-radius: 14px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.chip { padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--rule-2); background: var(--sheet); color: var(--ink-2); font: 600 .84rem/1.2 var(--f-ui); cursor: pointer; }
-.chip.on { background: var(--ink); color: var(--ink-inv); border-color: var(--ink); }
-.bar { position: relative; height: 5px; margin-top: 12px; background: var(--rule); border-radius: 3px; overflow: hidden; }
-.bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--red); border-radius: 3px; }
+/* ---------- Bookie ---------- */
+.bookie { display: grid; justify-items: center; gap: 22px; min-height: 100svh; align-content: center; }
+.bk-big { width: clamp(170px, 20vw, 260px); height: auto; overflow: visible; }
+.bk-big .eye { transition: transform .18s var(--ease-out); }
+.bk-big .blink { transform-box: fill-box; transform-origin: center; animation: blink 5.5s infinite; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.bookie .lead { margin-top: -6px; }
+.dock { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 6px; max-width: calc(100vw - 2 * var(--gut)); margin-top: 18px; padding: 9px; border-radius: 30px; }
+.dock button { --s: 1; min-height: 44px; padding: calc(12px * var(--s)) calc(16px * var(--s)); border: 0; border-radius: var(--r-pill); background: rgba(255, 255, 255, .12); color: var(--fg); font: 600 calc(15px * var(--s))/1 var(--f-ui); letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; transition: background-color .2s; }
+.dock.settle button { transition: background-color .2s, font-size .35s var(--ease-out), padding .35s var(--ease-out); }
+.dock button:hover { background: rgba(255, 255, 255, .26); }
+#try-hint { min-height: 1.45em; }
 
-/* pages showcase */
-.pages { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-.pages ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
-.pages li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
-.pages li b { display: block; font-size: 1.04rem; }
-.pages li span { color: var(--ink-2); font-size: .98rem; }
-.pages li svg { width: 30px; height: 30px; padding: 6px; border-radius: 8px; background: var(--hl-soft); color: var(--ink); }
-.stack { position: relative; height: clamp(440px, 50vw, 640px); }
-.stack figure { position: absolute; margin: 0; width: 58%; background: var(--sheet); padding: 6px; border-radius: 4px; box-shadow: 0 2px 4px rgba(60, 40, 10, .1), 0 22px 40px -22px rgba(60, 40, 10, .55); transition: transform .5s var(--ease-spring); }
-.stack figure img { width: 100%; border-radius: 2px; }
-.stack figure:nth-child(1) { left: 0; top: 8%; transform: rotate(-6deg); }
-.stack figure:nth-child(2) { left: 19%; top: 0; transform: rotate(1.5deg); z-index: 2; }
-.stack figure:nth-child(3) { right: 0; top: 12%; transform: rotate(7deg); }
-.stack:hover figure:nth-child(1) { transform: rotate(-9deg) translateX(-6%); }
-.stack:hover figure:nth-child(3) { transform: rotate(10deg) translateX(6%); }
-.stack figcaption { position: absolute; bottom: -34px; left: 8px; font: 400 1rem/1.2 var(--f-notes); color: var(--red); white-space: nowrap; }
+/* ---------- phone ---------- */
+.phone { --len: 1.1; }
+.phone .stage { align-content: center; gap: clamp(26px, 5vh, 52px); }
+.phone .headline { padding: 0 var(--gut); }
+.wire { width: min(88vw, 760px); height: auto; overflow: visible; color: var(--fg); }
+[data-k] { --k: 1; }
+.wire .draw { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--k)); }
+.wire .rec { fill: var(--pop); transform-box: fill-box; transform-origin: center; transform: scale(var(--k)); }
+.wire .flow { stroke-dasharray: 3 16; opacity: var(--k); animation: flow .9s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -19; } }
+.beats { display: flex; justify-content: center; gap: clamp(20px, 6vw, 72px); margin: 0; padding: 0 var(--gut); list-style: none; font-weight: 600; }
+.beats li { opacity: var(--k); transform: translateY(calc((1 - var(--k)) * 14px)); }
 
-/* Bookie */
-.bookie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-.bk-stage { position: relative; display: grid; place-items: center; padding: 30px; min-height: 380px; background: var(--red-wash); border-radius: 20px 26px 22px 18px / 22px 18px 26px 20px; overflow: hidden; }
-.bk-stage svg.big { width: min(78%, 330px); height: auto; overflow: visible; }
-.bk-stage .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5s infinite; }
-@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.1); } }
-.bk-stage .say { position: absolute; top: 26px; right: 26px; max-width: 220px; padding: 10px 14px; font: 400 1.05rem/1.3 var(--f-hand); background: var(--sheet); border: 2px solid var(--ink); border-radius: 18px 22px 20px 16px; box-shadow: 3px 4px 0 color-mix(in srgb, var(--ink) 16%, transparent); }
-.tricks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.tricks .btn { padding: 10px 14px; font-size: .92rem; box-shadow: 2px 3px 0 var(--ink); }
-.modes { margin-top: 26px; overflow-x: auto; }
-.modes table { width: 100%; border-collapse: collapse; font-size: .95rem; }
-.modes th, .modes td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
-.modes th { font-weight: 700; white-space: nowrap; }
-.modes td { color: var(--ink-2); }
-.try-hint { margin-top: 12px; font-size: .92rem; color: var(--ink-3); }
+/* ---------- privacy ---------- */
+.local .lead { margin-top: 22px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; max-width: 1040px; margin: clamp(56px, 8vw, 96px) auto 0; }
+.stat strong { display: block; font: 400 clamp(46px, 5.8vw, 80px)/1 var(--f-display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat > span { display: block; max-width: 14em; margin: 12px auto 0; font-size: 15px; color: var(--fg-2); }
+.local .more { margin-top: clamp(40px, 6vw, 64px); }
 
-/* local */
-.local { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-.flow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 26px; }
-.flow .end { display: grid; justify-items: center; gap: 8px; font-weight: 700; font-size: .92rem; text-align: center; }
-.flow .end svg { width: 54px; height: 54px; padding: 12px; border-radius: 50%; background: var(--sheet-3); }
-.flow .box { border: 2px dashed var(--ink); border-radius: 14px; padding: 16px; position: relative; }
-.flow .box b { position: absolute; top: -12px; left: 14px; background: var(--sheet); padding: 0 8px; font: 700 .9rem/1.4 var(--f-ui); }
-.flow .box ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
-.flow .box li { padding: 8px 10px; background: var(--sheet-2); border-radius: 8px; font-size: .92rem; }
-.flow .box li small { display: block; color: var(--ink-3); font-size: .8rem; }
-.flow .arrow { color: var(--red); font: 700 1.4rem/1 var(--f-ui); }
-.flow .cloud { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-top: 8px; color: var(--ink-3); font-size: .9rem; }
-.flow .cloud s { color: var(--ink-3); }
+/* ---------- download ---------- */
+.get { overflow: hidden; }
+.get .free { position: absolute; z-index: 0; left: 50%; top: 56%; transform: translate(-50%, -50%); font: 400 clamp(190px, 36vw, 560px)/.8 var(--f-display); letter-spacing: -0.06em; color: var(--pop); pointer-events: none; user-select: none; }
+.get > :not(.free) { position: relative; z-index: 1; }
+.dl-card { background: rgba(255, 255, 255, .26); display: grid; justify-items: center; gap: 6px; width: min(100%, 500px); margin: 44px auto 0; padding: 38px 30px 26px; border-radius: var(--r-4); }
+.dl-card svg.os { width: 40px; height: 40px; margin-bottom: 8px; color: var(--fg); }
+.dl-card h3 { font: 400 42px/1.04 var(--f-display); letter-spacing: -0.025em; }
+.dl-card .meta { font-size: 15px; color: var(--fg-2); }
+.dl-card .btn { margin-top: 18px; }
+.dl-card .msg { min-height: 1.45em; font-size: 14px; color: var(--fg-2); }
+.dl-card .msg.err { color: var(--accent); }
+.others { margin-top: 22px; font-size: 15px; }
+.others a, .others span { font-weight: 600; }
+.others .sep { margin: 0 .5em; color: var(--fg-2); font-weight: 400; }
+.get .fine { margin-top: 14px; }
+.get .more { margin-top: 8px; }
 
-/* phone + web */
-.twocol { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
-.steps { margin: 22px 0 0; padding-left: 22px; display: grid; gap: 10px; color: var(--ink-2); }
-.steps b { color: var(--ink); }
-.callout { padding: 26px; }
-.callout h3 { margin-bottom: 8px; }
-.callout p { color: var(--ink-2); margin-top: 8px; }
-.callout .muted { color: var(--ink-3); font-size: .9rem; }
-.vs-mini { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .92rem; }
-.vs-mini th, .vs-mini td { padding: 8px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-.vs-mini td { color: var(--ink-2); }
-.vs-mini thead { display: table-header-group; }
-@media (max-width: 960px) { .twocol { grid-template-columns: minmax(0, 1fr); } }
-
-/* numbers */
-.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; margin-top: 40px; }
-.num { padding: 24px; }
-.num strong { display: block; font: 400 clamp(2.4rem, 4vw, 3.2rem)/1 var(--f-display); color: var(--red); letter-spacing: -0.02em; white-space: nowrap; }
-.num span { display: block; margin-top: 10px; font-weight: 600; }
-.num small { display: block; margin-top: 6px; color: var(--ink-3); font-size: .84rem; line-height: 1.4; }
-
-/* download */
-.get { text-align: left; }
-.get-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin-top: 34px; }
-.dl { display: flex; flex-direction: column; gap: 10px; padding: 24px; }
-.dl svg.os { width: 34px; height: 34px; }
-.dl .meta { color: var(--ink-3); font-size: .86rem; overflow-wrap: anywhere; }
-.dl .btn { margin-top: auto; justify-content: center; }
-.dl .msg { min-height: 1.2em; font-size: .86rem; color: var(--green); }
-.dl .msg.err { color: var(--red); }
-.free { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 6px 14px; border-radius: 999px; background: var(--green-wash); color: var(--green); font-weight: 700; }
-.need { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px 30px; padding: 22px 26px; }
-.need div b { display: block; margin-bottom: 2px; }
-.need div span { color: var(--ink-2); font-size: .95rem; }
-
-/* faq */
-.faq { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
-.faq details { border-bottom: 1.5px solid var(--rule-2); padding: 18px 0; }
-.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font: 700 1.08rem/1.35 var(--f-ui); }
+/* ---------- questions ---------- */
+.faq-list { max-width: 680px; margin: clamp(40px, 6vw, 64px) auto 0; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { position: relative; padding: 22px 48px; list-style: none; cursor: pointer; font: 500 clamp(18px, 1.7vw, 21px)/1.3 var(--f-ui); letter-spacing: -0.012em; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; font: 400 1.6rem/1 var(--f-display); color: var(--red); transition: transform .25s; }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { margin-top: 10px; color: var(--ink-2); max-width: 62ch; }
+.faq summary::after { content: ''; position: absolute; right: 10px; top: 50%; width: 14px; height: 14px; background: linear-gradient(currentColor 0 0) center / 14px 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 14px no-repeat; transform: translateY(-50%); transition: transform .35s var(--ease-out); }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { max-width: 32em; margin: 0 auto; padding: 0 24px 26px; color: var(--fg-2); text-wrap: pretty; }
 
-/* end + footer */
-.closing { text-align: center; padding-block: clamp(70px, 9vw, 120px); }
-.closing h2 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); }
-.closing p { margin: 16px auto 0; color: var(--ink-2); max-width: 36em; }
-.closing .cta { justify-content: center; }
-footer { background: var(--ink); color: var(--ink-inv); padding-block: 44px calc(44px + env(safe-area-inset-bottom, 0px)); }
-footer .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 30px; }
-footer .brand { color: var(--ink-inv); }
-footer .brand i { color: #ff8c6e; }
-footer p, footer li { color: color-mix(in srgb, var(--ink-inv) 72%, transparent); font-size: .9rem; }
-footer h4 { margin: 0 0 10px; font: 700 .95rem/1.2 var(--f-ui); color: var(--ink-inv); }
-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-footer .handle { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 16px; border-radius: 12px; background: color-mix(in srgb, var(--ink-inv) 10%, transparent); color: var(--ink-inv); font: 700 1.1rem/1 var(--f-ui); text-decoration: none; }
-footer .handle span { font: 400 .82rem/1 var(--f-ui); color: color-mix(in srgb, var(--ink-inv) 65%, transparent); }
-footer small { grid-column: 1 / -1; color: color-mix(in srgb, var(--ink-inv) 55%, transparent); font-size: .8rem; line-height: 1.5; border-top: 1px solid color-mix(in srgb, var(--ink-inv) 15%, transparent); padding-top: 18px; }
-
-@media (max-width: 960px) {
-  .hero, .tour, .pages, .bookie, .local, .faq, .tour-head { grid-template-columns: minmax(0, 1fr); }
-  .player { position: sticky; top: 64px; z-index: 5; order: -1; background: color-mix(in srgb, var(--paper) 92%, transparent); padding: 10px 0; }
-  .player .chips { display: none; }
-  .chapters { padding-bottom: 0; }
-  .ch { opacity: 1; }
-  .laptop .note { display: none; }
-  .stack { height: min(110vw, 520px); }
-  footer .wrap { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
+  .beats { gap: 18px; font-size: 15px; }
+  .beats li { max-width: 8em; }
 }
-@media (max-width: 720px) {
-  .top nav { display: none; }
-  .top .wrap { gap: 12px; }
-  .top .theme { margin-left: auto; }
-  .top .btn { display: none; }
-  .flow { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
-  .flow .arrow { transform: rotate(90deg); justify-self: center; }
-  .ch { padding: 20px 18px 20px 60px; }
-  .ch .n { left: 16px; top: 18px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  html { scroll-behavior: auto; }
-}
+@media (max-width: 420px) { .stat strong { font-size: 40px; } .faq summary { padding-inline: 34px; } }
 </style>
 </head>
 <body>
 <canvas id="paper" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="wrap">
+<header class="nav" id="nav">
+  <div class="bar glass" data-glass data-bezel="16">
     <a class="brand" href="#top" aria-label="LectureNotes, top of page">
       <svg viewBox="0 0 36 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="4" fill="var(--bk-cover)" stroke="#1e2028" stroke-width="1.8"/><rect x="3" y="3" width="3.6" height="28" fill="var(--bk-cover-2)"/><rect x="31" y="4" width="3.4" height="26" rx="1" fill="var(--bk-page)" stroke="#1e2028" stroke-width="1.2"/><ellipse cx="13" cy="15" rx="2.2" ry="2.9" fill="#1e2028"/><ellipse cx="23" cy="15" rx="2.2" ry="2.9" fill="#1e2028"/><path d="M15 22q3 2.6 6 0" stroke="#1e2028" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
-      <span>Lecture<i>Notes</i></span>
+      <span>LectureNotes</span>
     </a>
-    <nav aria-label="Sections">
-      <a href="#tour">Tour</a><a href="#phone">Phone</a><a href="#web">Browser</a><a href="#local">Privacy</a><a href="#faq">FAQ</a>
-    </nav>
-    <button class="theme" id="theme" type="button" aria-label="Switch theme"></button>
-    <a class="btn ink" href="#get">Download free</a>
+    <nav class="nav-links" aria-label="Sections"><a href="#tour">Tour</a><a href="#bookie">Bookie</a><a href="#local">Privacy</a></nav>
+    <a class="btn btn-primary btn-small" href="#get">Download</a>
   </div>
 </header>
 
-<main id="top">
-  <section class="wrap hero">
-    <div>
-      <h1>Lectures in. <span class="u">Proper notes<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 60 4, 120 18, 180 9 S 270 6, 296 12"/></svg></span> out.</h1>
-      <p class="lede">Record a lecture or drop in a recording. LectureNotes transcribes it on your own computer and lays it out as real notes: pages with tabs, tables, concept maps, definitions and formulas, then flashcards and a quiz. Bookie, a small book with opinions, answers your questions about it.</p>
-      <div class="cta">
-        <a class="btn ink" href="#get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download free</a>
-        <a class="btn" href="#tour"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>Watch the tour</a>
+<main id="main">
+  <section class="scene hero" id="top" data-scene data-wash="tomato">
+    <div class="stage">
+      <div class="float" aria-hidden="true">
+        <img class="f1" src="assets/page-overview.webp" alt="" width="900" height="1125">
+        <img class="f2" src="assets/page-part.webp" alt="" width="900" height="1125">
+        <img class="f3" src="assets/poster.jpg" alt="" width="1280" height="800">
+        <img class="f4" src="assets/page-glossary.webp" alt="" width="900" height="1125">
       </div>
-      <ul class="facts">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No account</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Works offline</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Windows, macOS, Linux</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Phone or iPad as the microphone</li>
-      </ul>
-    </div>
-    <div class="laptop">
-      <div class="screen">
-        <video id="hero-video" src="assets/demo.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="LectureNotes in use: library, notes in tabs, tables, Bookie answering a question, flashcards, the paper desk"></video>
-        <div class="play-state"><button type="button" id="hero-toggle" aria-label="Pause the video"></button></div>
-      </div>
-      <div class="base"></div>
-      <div class="note"><svg viewBox="0 0 60 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M50 6 C 34 4, 14 14, 12 38"/><path d="M4 30 L12 40 L21 31"/></svg><span class="hand">the real app, recorded.<br>not a mock-up.</span></div>
-    </div>
-  </section>
-
-  <div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div></div>
-
-  <section class="band" id="tour">
-    <div class="wrap">
-      <div class="tour-head">
-        <h2>Two minutes, every feature.</h2>
-        <p>Scroll and the video follows. Every frame is the app running on a laptop with four real conference talks (credits at the bottom). One scene is sped up, and it says so.</p>
-      </div>
-      <div class="tour">
-        <div class="chapters" id="chapters"></div>
-        <div class="player">
-          <div class="screen"><video id="tour-video" src="assets/demo.mp4" poster="assets/poster.jpg" muted playsinline preload="metadata" aria-label="LectureNotes tour, chapter by chapter"></video></div>
-          <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-          <div class="chips" id="chips" role="tablist" aria-label="Chapters"></div>
+      <div class="hero-copy">
+        <h1 class="display">LectureNotes</h1>
+        <p class="tagline">Proper notes from every lecture.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#get" data-magnet>Download free</a>
+          <a class="btn glass" href="#tour" data-glass data-magnet>Watch the tour</a>
         </div>
+        <p class="fine">For Windows, macOS and Linux</p>
       </div>
+      <div class="lens glass" data-glass="lens" aria-hidden="true"></div>
     </div>
   </section>
 
-  <section class="band" id="pages">
-    <div class="wrap pages">
-      <div>
-        <h2>Notes that look like notes.</h2>
-        <p class="lede">Built on what study research says works: recall cues, a summary in your words, diagrams next to the text. Every line links back to the second it was said.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><div><b>Comparisons become tables</b><span>"Legal for UDP but illegal for TCP" turns into a two-column table you can read at a glance.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h4M4 12h4M4 17h4M11 7h9M11 12h9M11 17h9"/></svg><div><b>One tab per topic</b><span>An overview with an "At a glance" table, a page per part, a glossary, a wrap-up. No endless scroll.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.5 10 10m4 0 4-3.5M6 17.5l4-3.5m4 0 4 3.5"/></svg><div><b>Concept maps, steps, key numbers</b><span>Each part gets a map of its main ideas; numbered steps become a flow; the big figures stand out.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><div><b>Test yourself on every page</b><span>Cover the page, answer the questions out loud, tick them off. Bookie notices when you finish a page.</span></div></li>
-        </ul>
-      </div>
-      <div class="stack">
-        <figure><img src="assets/page-overview.webp" alt="Overview page: title, a timeline of the lecture's parts and an At a glance table" loading="lazy" width="900" height="1125"></figure>
-        <figure><img src="assets/page-part.webp" alt="A part of the lecture: In short, a concept map, notes with a table and a numbered step flow" loading="lazy" width="900" height="1125"></figure>
-        <figure><img src="assets/page-glossary.webp" alt="Glossary page with every defined term" loading="lazy" width="900" height="1125"><figcaption>handwritten, or typeset if you prefer</figcaption></figure>
-      </div>
+  <section class="scene say" data-scene data-wash="cream" aria-label="What it does">
+    <div class="stage">
+      <p class="statement" id="statement">Record a lecture. Get back pages, tables, concept maps, flashcards and a quiz.</p>
     </div>
   </section>
 
-  <section class="band" id="bookie">
-    <div class="wrap bookie">
-      <div class="bk-stage">
-        <svg class="big" viewBox="-60 -100 120 106" aria-hidden="true">
-          <ellipse cx="0" cy="2" rx="28" ry="4.5" fill="rgba(50,32,12,.22)"/>
-          <path d="M-14 -22 L-14 -5 M10 -22 L10 -5" stroke="#1e2028" stroke-width="4.6" stroke-linecap="round"/>
-          <ellipse cx="-16" cy="-2.6" rx="6.6" ry="3.5" fill="#1e2028"/><ellipse cx="12" cy="-2.6" rx="6.6" ry="3.5" fill="#1e2028"/>
-          <path d="M-34 -48 Q-42 -42 -45 -33" stroke="#1e2028" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="-45" cy="-31" r="4.6" fill="#1e2028"/>
-          <path d="M34 -52 Q46 -62 48 -74" stroke="#1e2028" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="48" cy="-76" r="4.6" fill="#1e2028"/>
-          <rect x="29" y="-82" width="8" height="60" rx="2" fill="var(--bk-page)" stroke="#1e2028" stroke-width="2.4"/>
-          <rect x="-34" y="-86" width="66" height="68" rx="8" fill="var(--bk-cover)" stroke="#1e2028" stroke-width="3"/>
-          <rect x="-32.5" y="-84.5" width="7.5" height="65" fill="var(--bk-cover-2)"/>
-          <ellipse cx="-21" cy="-48" rx="3.6" ry="2.2" fill="#ff8f88" opacity=".5"/><ellipse cx="21" cy="-48" rx="3.6" ry="2.2" fill="#ff8f88" opacity=".5"/>
-          <g class="eye"><ellipse cx="-12" cy="-58" rx="4.8" ry="6.2" fill="#1e2028"/><circle cx="-10.6" cy="-60" r="1.5" fill="#fff"/></g>
-          <g class="eye"><ellipse cx="12" cy="-58" rx="4.8" ry="6.2" fill="#1e2028"/><circle cx="13.4" cy="-60" r="1.5" fill="#fff"/></g>
-          <path d="M-16.5 -70 h9 M7.5 -71 h9" stroke="#1e2028" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M-6 -46 q6 5.5 12 0" stroke="#1e2028" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-        </svg>
-        <p class="say">I read the whole lecture so you don't have to. Well. So you can read it faster.</p>
+  <section class="scene tour" id="tour" data-scene data-wash="ink">
+    <div class="stage">
+      <h2 class="headline-s">The whole app in two minutes</h2>
+      <div class="frame glass" data-glass data-bezel="12">
+        <video id="tour-video" src="assets/demo.mp4" poster="assets/poster.jpg" muted playsinline preload="metadata" aria-label="LectureNotes tour, chapter by chapter: library, notes in tabs, tables, Bookie answering a question, flashcards, the paper desk"></video>
       </div>
-      <div>
-        <h2>Meet Bookie.</h2>
-        <p class="lede">Bookie answers questions from the lecture, with the timestamps to prove it, and says so when the lecture doesn't cover something. In between he gets bored. He borrows letters, twists words and cuts the paper, and always puts things back.</p>
-        <div class="tricks" id="tricks">
-          <button class="btn" type="button" data-trick="steal">Steal a letter</button>
-          <button class="btn" type="button" data-trick="twist">Twist a word</button>
-          <button class="btn" type="button" data-trick="backflip">Backflip</button>
-          <button class="btn" type="button" data-trick="plane">Paper plane</button>
-          <button class="btn" type="button" data-trick="juggle">Juggle</button>
-          <button class="btn" type="button" data-trick="cut">Cut the paper</button>
-          <button class="btn" type="button" data-trick="dance">Dance</button>
-          <button class="btn" type="button" data-trick="hiccup">Hiccups</button>
-          <button class="btn" type="button" data-trick="jacks">Jumping jacks</button>
-          <button class="btn" type="button" data-trick="peekaboo">Peekaboo</button>
-          <button class="btn" type="button" data-trick="trip">Trip over</button>
-          <button class="btn" type="button" data-trick="whistle">Whistle</button>
+      <div class="ch-titles" id="ch-titles" aria-hidden="true"></div>
+      <div class="segs" id="segs" role="group" aria-label="Chapters"></div>
+      <p class="fine">The real app, recorded on a laptop.<sup class="fn"><a href="#fn1" aria-label="Note 1">1</a></sup></p>
+    </div>
+  </section>
+
+  <section class="scene pages" id="pages" data-scene data-wash="saffron" aria-labelledby="pages-h">
+    <div class="stage">
+      <div class="track" id="track">
+        <div class="intro">
+          <h2 class="headline" id="pages-h">Pages you can revise from.</h2>
+          <p class="lead">Every line links back to the second it was said.</p>
         </div>
-        <p class="try-hint" id="try-hint">He's in the bottom corner of this page. Drag him around, pat him twice, or click him too often and see what happens.</p>
-        <div class="modes">
-          <table>
-            <thead><tr><th scope="col">Mode</th><th scope="col">What Bookie does</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Lively</th><td>Tricks every minute or so. For when revision needs company.</td></tr>
-              <tr><th scope="row">Playful</th><td>The default: answers, cheers you on, a rare trick.</td></tr>
-              <tr><th scope="row">Calm</th><td>Answers and stays put. No tricks.</td></tr>
-              <tr><th scope="row">Hidden</th><td>Gone. The assistant still works.</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure data-tilt><div class="tilt"><img src="assets/page-overview.webp" alt="Overview page: title, a timeline of the lecture's parts and an At a glance table" width="900" height="1125"></div><figcaption>Overview</figcaption></figure>
+        <figure data-tilt><div class="tilt"><img src="assets/page-part.webp" alt="A part of the lecture: In short, a concept map, notes with a table and a numbered step flow" width="900" height="1125"></div><figcaption>One tab per part</figcaption></figure>
+        <figure data-tilt><div class="tilt"><img src="assets/page-glossary.webp" alt="Glossary page with every defined term" width="900" height="1125"></div><figcaption>Glossary</figcaption></figure>
+        <div class="outro"><p class="headline-s">Handwritten or typeset.<br>Light or dark.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="phone">
-    <div class="wrap twocol">
-      <div>
-        <h2>Record on your phone or iPad.</h2>
-        <p class="lede">Your phone can be the microphone. Pair it with the app on your computer by scanning a QR code; it records in its browser and sends the audio straight to the computer over your Wi-Fi. The computer writes everything, with the same quality and speed as recording on the computer itself.</p>
-        <ol class="steps">
-          <li><b>On the computer:</b> Settings, Record on your phone or iPad, Turn on phone mode.</li>
-          <li><b>On the phone:</b> scan the QR code, accept the one-time security warning, tap Record live.</li>
-          <li><b>Keep the screen on.</b> The app keeps both devices awake while it records. Nothing is kept on the phone.</li>
-        </ol>
-      </div>
-      <div class="sheet callout">
-        <h3>Only taking your phone to the lecture?</h3>
-        <p>That works too, in two steps. The notes still need a computer: the models are too big for a phone, so there is no phone-only app.</p>
-        <ol class="steps">
-          <li><b>At the lecture:</b> record with the phone's own recorder (Voice Memos on iPhone and iPad, Recorder on Android). It works offline and keeps recording with the screen locked.</li>
-          <li><b>At home:</b> send the file to the app (phone mode, Send a recording from this phone; or AirDrop or a cable), or drop it into <a href="web/">LectureNotes Web</a>.</li>
-        </ol>
-        <p class="muted">Choose "Delete it once everything is generated" and the audio is erased from the computer after the notes are made. Delete the phone's copy yourself.</p>
-      </div>
+  <section class="block bookie" id="bookie" data-wash="emerald">
+    <svg class="bk-big rv" viewBox="-60 -100 120 106" aria-hidden="true">
+      <ellipse cx="0" cy="2" rx="28" ry="4.5" fill="rgba(0,0,0,.22)"/>
+      <path d="M-14 -22 L-14 -5 M10 -22 L10 -5" stroke="var(--bk-limb)" stroke-width="4.6" stroke-linecap="round"/>
+      <ellipse cx="-16" cy="-2.6" rx="6.6" ry="3.5" fill="var(--bk-limb)"/><ellipse cx="12" cy="-2.6" rx="6.6" ry="3.5" fill="var(--bk-limb)"/>
+      <path d="M-34 -48 Q-42 -42 -45 -33" stroke="var(--bk-limb)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="-45" cy="-31" r="4.6" fill="var(--bk-limb)"/>
+      <path d="M34 -52 Q46 -62 48 -74" stroke="var(--bk-limb)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="48" cy="-76" r="4.6" fill="var(--bk-limb)"/>
+      <rect x="29" y="-82" width="8" height="60" rx="2" fill="var(--bk-page)" stroke="#1e2028" stroke-width="2.4"/>
+      <rect x="-34" y="-86" width="66" height="68" rx="8" fill="var(--bk-cover)" stroke="#1e2028" stroke-width="3"/>
+      <rect x="-32.5" y="-84.5" width="7.5" height="65" fill="var(--bk-cover-2)"/>
+      <ellipse cx="-21" cy="-48" rx="3.6" ry="2.2" fill="#ff8f88" opacity=".5"/><ellipse cx="21" cy="-48" rx="3.6" ry="2.2" fill="#ff8f88" opacity=".5"/>
+      <g class="eye" data-cx="-12" data-cy="-58"><g class="blink"><ellipse cx="-12" cy="-58" rx="4.8" ry="6.2" fill="#1e2028"/><circle cx="-10.6" cy="-60" r="1.5" fill="#fff"/></g></g>
+      <g class="eye" data-cx="12" data-cy="-58"><g class="blink"><ellipse cx="12" cy="-58" rx="4.8" ry="6.2" fill="#1e2028"/><circle cx="13.4" cy="-60" r="1.5" fill="#fff"/></g></g>
+      <path d="M-16.5 -70 h9 M7.5 -71 h9" stroke="#1e2028" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M-6 -46 q6 5.5 12 0" stroke="#1e2028" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h2 class="headline rv">Meet Bookie.</h2>
+    <p class="lead bk-line rv">He answers from the lecture, with timestamps. In between, he does tricks.</p>
+    <div class="dock glass rv" id="dock" data-glass data-bezel="16" role="group" aria-label="Ask Bookie for a trick">
+      <button type="button" data-trick="steal">Steal a letter</button>
+      <button type="button" data-trick="twist">Twist a word</button>
+      <button type="button" data-trick="backflip">Backflip</button>
+      <button type="button" data-trick="plane">Paper plane</button>
+      <button type="button" data-trick="cut">Cut the paper</button>
+      <button type="button" data-trick="juggle">Juggle</button>
+    </div>
+    <p class="fine" id="try-hint" aria-live="polite">He lives in the corner. Drag him, or pat him twice.</p>
+  </section>
+
+  <section class="scene phone" id="phone" data-scene data-wash="cobalt" aria-labelledby="phone-h">
+    <div class="stage">
+      <h2 class="headline" id="phone-h">Your phone is the microphone.</h2>
+      <svg class="wire" viewBox="0 0 760 290" role="img" aria-label="The phone records and sends the sound over your Wi-Fi to the laptop, which writes the notes.">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path class="draw" data-k="0 .2" pathLength="1" d="M94 36h76a24 24 0 0 1 24 24v170a24 24 0 0 1-24 24h-76a24 24 0 0 1-24-24v-170a24 24 0 0 1 24-24z"/>
+          <path class="draw" data-k=".05 .2" pathLength="1" d="M117 55h30"/>
+          <path class="draw" data-k=".1 .26" pathLength="1" d="M106 145a26 26 0 1 0 52 0a26 26 0 1 0-52 0"/>
+          <path class="draw" data-k=".24 .36" pathLength="1" d="M231.1 113.9A44 44 0 0 1 231.1 176.1"/>
+          <path class="draw" data-k=".3 .42" pathLength="1" d="M256.6 88.4A80 80 0 0 1 256.6 201.6"/>
+          <path class="draw" data-k=".36 .48" pathLength="1" d="M282 63A116 116 0 0 1 282 227"/>
+          <path class="flow" data-k=".44 .54" d="M326 145H458"/>
+          <path class="draw" data-k=".5 .68" pathLength="1" d="M492 58h196a10 10 0 0 1 10 10v128H482V68a10 10 0 0 1 10-10z"/>
+          <path class="draw" data-k=".58 .72" pathLength="1" d="M460 208h260l-14 16H474z"/>
+          <path class="draw" data-k=".7 .78" pathLength="1" stroke-width="6" d="M510 90h112"/>
+          <path class="draw" data-k=".74 .82" pathLength="1" stroke-width="6" d="M510 114h158"/>
+          <path class="draw" data-k=".78 .86" pathLength="1" stroke-width="6" d="M510 138h134"/>
+          <path class="draw" data-k=".82 .9" pathLength="1" stroke-width="6" d="M510 162h92"/>
+        </g>
+        <circle class="rec" data-k=".16 .3" cx="132" cy="145" r="12"/>
+      </svg>
+      <ol class="beats">
+        <li data-k=".2 .34">Scan the code</li>
+        <li data-k=".44 .58">Record</li>
+        <li data-k=".78 .92">Notes on your laptop</li>
+      </ol>
     </div>
   </section>
 
-  <section class="band" id="web">
-    <div class="wrap twocol">
-      <div>
-        <h2>No install? Try it in your browser.</h2>
-        <p class="lede">LectureNotes Web is a lighter version that runs inside Chrome or Edge on your laptop. Drop a recording, tick that you have permission, and the browser writes notes, flashcards and a quiz on your own computer. Nothing is uploaded.</p>
-        <p class="lede"><b>The recording is always deleted</b> as soon as it has been transcribed. Only the notes, cards and quiz are saved, in that browser.</p>
-        <div class="cta"><a class="btn ink" href="web/">Open LectureNotes Web</a><a class="btn" href="#get">Get the full app</a></div>
-      </div>
-      <div class="sheet callout">
-        <h3>Browser or app?</h3>
-        <table class="vs-mini">
-          <tbody>
-            <tr><th scope="row">Install</th><td>None (0.6 to 1 GB of models load the first time)</td><td>Installer</td></tr>
-            <tr><th scope="row">Recording</th><td>Drop a file</td><td>Live, phone mode or a file</td></tr>
-            <tr><th scope="row">Audio afterwards</th><td>Always deleted</td><td>Your choice</td></tr>
-            <tr><th scope="row">Quality</th><td>Smaller models: simpler notes</td><td>Full engine, richer notes</td></tr>
-            <tr><th scope="row">Speed</th><td>Slower</td><td>Faster</td></tr>
-          </tbody>
-          <thead><tr><th></th><th scope="col">Web</th><th scope="col">App</th></tr></thead>
-        </table>
-      </div>
+  <section class="block local" id="local" data-wash="ink">
+    <h2 class="headline rv">Nothing leaves your laptop.</h2>
+    <p class="lead rv">No account, no upload, no cloud. It works with the Wi-Fi off.</p>
+    <div class="stats">
+      <div class="stat rv"><strong><span class="visually-hidden">0.15×</span><span aria-hidden="true" data-to="0.15" data-dec="2" data-suffix="×">0.15×</span></strong><span>real time to transcribe on a laptop CPU<sup class="fn"><a href="#fn2" aria-label="Note 2">2</a></sup></span></div>
+      <div class="stat rv"><strong><span class="visually-hidden">8.3 min</span><span aria-hidden="true" data-to="8.3" data-dec="1" data-suffix=" min">8.3 min</span></strong><span>from Stop to finished notes<sup class="fn"><a href="#fn3" aria-label="Note 3">3</a></sup></span></div>
+      <div class="stat rv"><strong><span class="visually-hidden">99.2%</span><span aria-hidden="true" data-to="99.2" data-dec="1" data-suffix="%">99.2%</span></strong><span>of note statements backed by the transcript<sup class="fn"><a href="#fn4" aria-label="Note 4">4</a></sup></span></div>
+      <div class="stat rv"><strong><span class="visually-hidden">6 GB</span><span aria-hidden="true" data-to="6" data-dec="0" data-suffix=" GB">6 GB</span></strong><span>peak memory, so 8 GB of RAM is enough<sup class="fn"><a href="#fn5" aria-label="Note 5">5</a></sup></span></div>
     </div>
+    <a class="more" href="legal.html">Recording, privacy and terms</a>
   </section>
 
-  <section class="band" id="local">
-    <div class="wrap local">
-      <div>
-        <h2>Your lectures never leave your laptop.</h2>
-        <p class="lede">Speech recognition and the notes model both run on your computer. No account, no upload, no subscription. The only download is the models, once, about 3.3 GB. After that it works with Wi-Fi off.</p>
-        <p class="lede">You decide how long the audio exists: deleted while you record, as soon as each part is transcribed; deleted once everything is generated; after 7 or 30 days; or kept. The transcript and notes stay either way. Before recording, the app asks you to confirm you have permission (in meetings, every time). <a href="legal.html">Recording, privacy and terms</a>.</p>
-        <p class="lede">It also listens for accents: the speech engine was tuned and tested on accented English lectures, not just studio recordings.</p>
-      </div>
-      <div class="sheet flow" role="img" aria-label="Microphone to your laptop (speech recognition, notes model, your library) to notes. Nothing goes to the cloud.">
-        <div class="end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Lecture</div>
-        <div class="box"><b>Your laptop</b>
-          <ul>
-            <li>Speech recognition<small>Accent Intelligence Engine, on the CPU</small></li>
-            <li>Notes model<small>Qwen3.5, 4B, via llama.cpp</small></li>
-            <li>Your library<small>a folder in your home directory</small></li>
-          </ul>
-        </div>
-        <div class="end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg>Notes</div>
-        <div class="cloud"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.5 3.5 0 0 0 7 18z"/><path d="M4 4l16 16"/></svg><s>the cloud</s> never involved</div>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="nums">
-        <div class="sheet num"><strong>0.15×</strong><span>real time to transcribe</span><small>A 4-core laptop CPU, no graphics card. An hour of audio takes about 9 minutes.</small></div>
-        <div class="sheet num"><strong>8.3 min</strong><span>from Stop to finished notes</span><small>A 116-minute lecture, recorded live, crash simulated mid-way. Quiz ready at 11.4 min.</small></div>
-        <div class="sheet num"><strong>99.2%</strong><span>of note statements supported</span><small>Checked against the transcript on our development lectures, default model.</small></div>
-        <div class="sheet num"><strong>6 GB</strong><span>peak memory</span><small>8 GB of RAM is enough. A graphics card makes it faster but isn't needed.</small></div>
-      </div>
-    </div>
+  <section class="block get" id="get" data-wash="blush">
+    <p class="free" aria-hidden="true">Free</p>
+    <h2 class="headline rv">Download LectureNotes</h2>
+    <div id="downloads"></div>
+    <p class="fine">Needs Python 3.10 to 3.12, ffmpeg and 8 GB of RAM. The installer checks.</p>
+    <a class="more" href="web/">No install? Try it in your browser</a>
   </section>
 
-  <section class="band" id="get">
-    <div class="wrap get">
-      <h2>Download LectureNotes.</h2>
-      <p class="lede">Free. Pick your system, unzip, double-click the installer. It sets everything up in its own folder and puts LectureNotes on your desktop.</p>
-      <span class="free"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free, no sign-up</span>
-      <div class="get-grid" id="downloads"></div>
-      <div class="sheet need">
-        <div><b>Python 3.10 to 3.12</b><span>From python.org. The installer checks for it and tells you what to do.</span></div>
-        <div><b>ffmpeg</b><span>Windows: <code>winget install Gyan.FFmpeg</code>. macOS: <code>brew install ffmpeg</code>.</span></div>
-        <div><b>8 GB RAM, 4 GB disk</b><span>For the models. Any recent laptop; no graphics card needed.</span></div>
-      </div>
+  <section class="block faq" id="faq" data-wash="cream">
+    <h2 class="headline rv">Questions</h2>
+    <div class="faq-list">
+      <details><summary>Is it really free?</summary><p>Yes. No trial, no account, no limits. It runs on your computer, so there is no server to pay for.</p></details>
+      <details><summary>Does anything get uploaded?</summary><p>No. The only network use is the one-time model download, about 3.3 GB.</p></details>
+      <details><summary>How good is it with accents?</summary><p>The speech engine was built and measured on accented English lectures. Words it is unsure of are marked so you can fix them.</p></details>
+      <details><summary>Can it make things up?</summary><p>Notes are checked against the transcript and every line links to the moment it was said. Anything the model adds is labelled AI.</p></details>
+      <details><summary>Will it slow my laptop down?</summary><p>It keeps up with a live lecture on a 4-core CPU. Notes take a few minutes after you press Stop.</p></details>
+      <details><summary>Is it legal to record my lectures?</summary><p>Usually, with permission. The app asks you to confirm first. Read <a href="legal.html#recording">Recording and consent</a>.</p></details>
     </div>
-  </section>
-
-  <section class="band" id="faq">
-    <div class="wrap faq">
-      <h2>Questions.</h2>
-      <div>
-        <details><summary>Is it really free?</summary><p>Yes. No trial, no account, no limits. Everything runs on your computer, so there's no server for us to pay for.</p></details>
-        <details><summary>Does anything get uploaded?</summary><p>No. Recording, transcription, notes, answers and flashcards all happen on your machine. The only network use is the one-time model download.</p></details>
-        <details><summary>How good is the transcript with accents?</summary><p>The speech engine was built and measured on accented English lectures. Words it isn't sure about are marked, and you can fix them; it learns your course's terms from slides you add.</p></details>
-        <details><summary>Can it make things up?</summary><p>Notes are checked against the transcript, and every line links to the moment it was said. Anything the model adds on its own (summaries, study questions, parts of an answer) is labelled AI.</p></details>
-        <details><summary>Will it slow my laptop down?</summary><p>It keeps up with a live lecture on a 4-core CPU. Notes take a few minutes after you press Stop. A graphics card makes it faster.</p></details>
-        <details><summary>Can I make Bookie stop?</summary><p>Yes. Settings, Bookie: lively, playful, calm or hidden. Calm keeps the answers and drops the tricks.</p></details>
-        <details><summary>Does it work on a phone or iPad?</summary><p>As the microphone, yes: pair it with the app on your computer and record in the phone's browser; the computer does the work at full quality. On its own, no: the models need a computer. Record with the phone's recorder and send the file to the app or LectureNotes Web afterwards.</p></details>
-        <details><summary>Can I use it in the browser?</summary><p>Yes, <a href="web/">LectureNotes Web</a> runs in Chrome or Edge on a laptop. It uses smaller models, so notes are simpler and it is slower, and the recording is always deleted once it has been transcribed.</p></details>
-        <details><summary>Is it legal to record my lectures?</summary><p>Usually, with permission. Many universities allow recording for personal study; some need the lecturer's agreement. Some places require everyone recorded to agree. The app asks you to confirm before recording; read <a href="legal.html#recording">Recording and consent</a>.</p></details>
-        <details><summary>What happens to my recordings?</summary><p>They stay on your computer, and you choose when the audio is deleted: while recording, once the notes are made, after 7 or 30 days, or never. Deleted audio is overwritten before it is removed.</p></details>
-        <details><summary>Meetings too?</summary><p>Yes. Meeting mode finds the speakers and writes minutes with decisions and action items.</p></details>
-        <details><summary>What can I export?</summary><p>Notes and transcripts as PDF, Word, HTML, Markdown or text; flashcards for Anki; a whole course as one file to share with classmates.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap closing">
-    <h2>Your next lecture, sorted.</h2>
-    <p>Download it, record one lecture, and see what Bookie makes of it.</p>
-    <div class="cta"><a class="btn ink" href="#get">Download free</a><a class="btn" href="#tour">Watch the tour</a></div>
   </section>
 </main>
 
-<footer>
+<footer class="footer" data-wash="cream">
   <div class="wrap">
-    <div>
-      <a class="brand" href="#top"><span>Lecture<i>Notes</i></span></a>
-      <p style="margin-top:10px">Made by Halflight. Free, local, and a little mischievous.</p>
-      <span class="handle">@count_halflight <span>follow for updates</span></span>
-    </div>
-    <div>
-      <h4>On this page</h4>
-      <ul><li><a href="#tour">Tour</a></li><li><a href="#phone">Phone and iPad</a></li><li><a href="web/">LectureNotes Web</a></li><li><a href="#get">Download</a></li><li><a href="legal.html#recording">Recording and consent</a></li><li><a href="legal.html#privacy">Privacy</a></li><li><a href="legal.html#terms">Terms of use</a></li></ul>
-    </div>
-    <div>
-      <h4>Credits</h4>
-      <ul>
-        <li>Fonts: Young Serif, Karla, Kalam, Patrick Hand, Alegreya (SIL Open Font License)</li>
-        <li>Notes model: Qwen3.5 (Apache 2.0) via llama.cpp (MIT)</li>
-      </ul>
-    </div>
-    <small>Demo lectures: "Turning Chromebooks into regular laptops" by elly and sdomi; "Bifröst: Apple's Rainbow Bridge for Satellite Communication" by Alexander Heinrich and jiska; "Rust Binary Analysis, Feature by Feature" by Ben H; "Fuzzing the TCP/IP stack" by Ilja van Sprundel. All 37C3 (media.ccc.de), licensed CC BY 4.0. Notes, answers and video were made by LectureNotes from those recordings.</small>
+    <a class="brand" href="#top" aria-label="LectureNotes, top of page">
+      <svg viewBox="0 0 36 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="4" fill="var(--bk-cover)" stroke="#1e2028" stroke-width="1.8"/><rect x="3" y="3" width="3.6" height="28" fill="var(--bk-cover-2)"/><rect x="31" y="4" width="3.4" height="26" rx="1" fill="var(--bk-page)" stroke="#1e2028" stroke-width="1.2"/><ellipse cx="13" cy="15" rx="2.2" ry="2.9" fill="#1e2028"/><ellipse cx="23" cy="15" rx="2.2" ry="2.9" fill="#1e2028"/><path d="M15 22q3 2.6 6 0" stroke="#1e2028" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <span>LectureNotes</span>
+    </a>
+    <nav class="links" aria-label="More"><a href="web/">In the browser</a><a href="legal.html#recording">Recording and consent</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a></nav>
+    <ol class="notes">
+      <li id="fn1">Every frame of the video is the app running on a laptop, with four 37C3 talks credited below. One scene is sped up, and the video says so.</li>
+      <li id="fn2">On a 4-core laptop CPU with no graphics card: an hour of audio takes about 9 minutes.</li>
+      <li id="fn3">A 116-minute lecture, recorded live, with a crash simulated mid-way. The quiz was ready at 11.4 minutes.</li>
+      <li id="fn4">Checked against the transcript on our development lectures, with the default model.</li>
+      <li id="fn5">A graphics card makes it faster but isn't needed.</li>
+    </ol>
+    <p class="credits">Demo lectures: "Turning Chromebooks into regular laptops" by elly and sdomi; "Bifröst: Apple's Rainbow Bridge for Satellite Communication" by Alexander Heinrich and jiska; "Rust Binary Analysis, Feature by Feature" by Ben H; "Fuzzing the TCP/IP stack" by Ilja van Sprundel. All 37C3 (media.ccc.de), CC BY 4.0. Fonts: Newsreader, Hanken Grotesk, Kalam and Patrick Hand (SIL Open Font License). Notes model: Qwen3.5 (Apache 2.0) via llama.cpp (MIT).</p>
+    <p class="legal">Made by Halflight. Updates: @count_halflight</p>
   </div>
 </footer>
 <div id="bookie-layer"></div>
+
 <script>
 window.BOOKIE_CONFIG = {
   storageKey: 'lnsite.bookie',
-  textTargets: 'main h2, .lede, .ch p, .pages li span, .faq summary',
+  textTargets: 'main h2, .tagline, .bk-line, .faq summary',
   headings: 'main h2',
-  pokeables: '.btn, .chip',
-  panes: '.sheet, .bk-stage',
+  pokeables: '.btn, .dock button',
+  panes: '.dl-card, .frame',
   lines: {
-    hello: ["Hi, I'm Bookie. I live in the app. And, apparently, on this page.", 'Try dragging across the empty paper. Go on.', 'Scroll down. I do tricks.'],
+    hello: ["Hi, I'm Bookie. I live in the app. And, apparently, on this page.", 'Try dragging across an empty part of the page. Go on.', 'Scroll down. I do tricks.'],
     idle: ['Psst. The download button is free. Like, free free.', 'I have read every lecture in the demo. Twice.', 'Fun fact: I am mostly paper and opinions.',
       'This website is also paper. I checked.', 'Every lecture has one sentence that is on the exam. I find it.'],
   },
@@ -571,115 +369,287 @@ window.BOOKIE_CONFIG = {
 </script>
 <script src="assets/paper.js" defer></script>
 <script src="assets/bookie.js" defer></script>
+<script src="assets/glass.js" defer></script>
 <script>
-{
-  const $ = (s, r = document) => r.querySelector(s);
+addEventListener('DOMContentLoaded', () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const root = document.documentElement;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduced = () => RM.matches, pinned = () => root.classList.contains('pin');
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const refresh = () => window.LG && window.LG.refresh();
 
-  // theme: auto, light, dark
-  const ICON = {
-    auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
-    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-    dark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/></svg>',
+  // ---------- tones: the whole page takes the colour of the section in the middle of the screen ----------
+  const VARS = ['--paper', '--fg', '--fg-2', '--line', '--btn', '--btn-ink', '--accent', '--pop'];
+  const cx = document.createElement('canvas').getContext('2d');
+  const parse = (s) => { cx.fillStyle = '#000'; cx.fillStyle = s.trim() || '#000'; const v = cx.fillStyle; if (v[0] === '#') return [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16)).concat(1); const m = v.match(/[\d.]+/g); return [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]]; };
+  const fmt = (c) => `rgba(${Math.round(c[0])}, ${Math.round(c[1])}, ${Math.round(c[2])}, ${+c[3].toFixed(3)})`;
+  const probes = document.createElement('div'); probes.hidden = true; document.body.appendChild(probes);
+  let cache = {};
+  const tone = (name) => {
+    if (cache[name]) return cache[name];
+    const p = document.createElement('div'); p.dataset.tone = name; probes.appendChild(p);
+    const cs = getComputedStyle(p), out = {}; for (const v of VARS) out[v] = parse(cs.getPropertyValue(v)); p.remove();
+    return (cache[name] = out);
   };
-  const themeBtn = $('#theme');
-  const applyTheme = (t) => {
-    if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
-    themeBtn.innerHTML = ICON[t];
-    themeBtn.setAttribute('aria-label', 'Theme: ' + t + '. Click to change.');
-    window.dispatchEvent(new Event('ln:theme'));
-  };
-  let theme = ls.get('lnsite.theme') || 'auto';
-  applyTheme(theme);
-  themeBtn.addEventListener('click', () => { theme = { auto: 'light', light: 'dark', dark: 'auto' }[theme]; ls.set('lnsite.theme', theme); applyTheme(theme); });
-
-  // tape strip
-  const words = ['Record live', 'Import a recording', 'Notes in tabs', 'Comparison tables', 'Concept maps', 'Definitions', 'Formulas', 'Flashcards', 'Quizzes', 'Study plan', 'Meeting minutes', 'Ask Bookie', 'Export to PDF, Word, Anki'];
-  $('#tape').innerHTML = words.concat(words).map((w) => `<span>${esc(w)}</span>`).join('');
-
-  // hero video pause button
-  const hv = $('#hero-video'), ht = $('#hero-toggle');
-  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-  const syncHT = () => { ht.innerHTML = hv.paused ? PLAY : PAUSE; ht.setAttribute('aria-label', hv.paused ? 'Play the video' : 'Pause the video'); };
-  ht.addEventListener('click', () => { if (hv.paused) hv.play().catch(() => {}); else hv.pause(); });
-  hv.addEventListener('play', syncHT); hv.addEventListener('pause', syncHT); syncHT();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
-
-  // tour: chapters follow the scroll and drive the video
-  const TEXT = {
-    library: ['Your library', 'Every lecture on a shelf: recorded live in class or imported from a file. Search titles and transcripts, filter by course.', 'tip: drop a recording anywhere on the page'],
-    tabs: ['Notes in tabs', 'An overview, then one tab per part of the lecture, a glossary and a wrap-up. Arrow keys turn the pages.', ''],
-    tables: ['Tables, maps and steps', 'Comparisons become tables, lists become grids, numbered steps become a flow. Each part opens with "In short" and a concept map.', 'every box opens the moment it was said'],
-    ask: ['Ask Bookie', 'Ask anything about the lecture. The answer quotes it with timestamps you can play, and labels what the model added.', 'this answer really took 92 s on a laptop CPU; sped up'],
-    revise: ['Flashcards and quiz', 'Flashcards with spaced repetition, a quiz, a formula sheet and a summary, all from the same lecture.', ''],
-    bookie: ["Bookie's tricks", 'Now and then Bookie borrows a letter, leaving its outline, or twists a word. Then he puts it back.', 'calm mode turns tricks off'],
-    paper: ['Cut the paper', 'The desk is a sheet of paper. Drag across empty space to cut it; it stitches itself back. Hold still and it crumples.', 'try it on this page'],
-    looks: ['Dark mode and typeset', 'Handwritten or typeset notes, light or dark, Cornell or outline layout.', ''],
-  };
-  const FALLBACK = [{ id: 'library', t: 2 }, { id: 'tabs', t: 10 }, { id: 'tables', t: 19.8 }, { id: 'ask', t: 32.6 }, { id: 'revise', t: 54.8 }, { id: 'bookie', t: 63.6 }, { id: 'paper', t: 81.7 }, { id: 'looks', t: 98 }, { id: 'end', t: 112 }];
-  const tv = $('#tour-video'), chEl = $('#chapters'), chips = $('#chips'), bar = $('#bar');
-  let CH = [], cur = -1;
-  function build(list) {
-    CH = list.filter((c) => TEXT[c.id]).map((c, i, a) => ({ ...c, end: (list[list.indexOf(c) + 1] || {}).t || c.t + 10 }));
-    chEl.innerHTML = CH.map((c, i) => `<article class="sheet ch" data-i="${i}" tabindex="0"><span class="n">${i + 1}</span><h3>${esc(TEXT[c.id][0])}</h3><p>${esc(TEXT[c.id][1])}</p>${TEXT[c.id][2] ? `<p class="hand">${esc(TEXT[c.id][2])}</p>` : ''}</article>`).join('');
-    chips.innerHTML = CH.map((c, i) => `<button type="button" class="chip" role="tab" data-i="${i}">${esc(TEXT[c.id][0])}</button>`).join('');
-    const go = (e) => { const t = e.target.closest('[data-i]'); if (t) { setCh(+t.dataset.i, true); if (t.classList.contains('chip')) chEl.children[+t.dataset.i].scrollIntoView({ block: 'center' }); } };
-    chEl.addEventListener('click', go); chips.addEventListener('click', go);
-    chEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(e); });
-    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setCh(+e.target.dataset.i, false); }, { rootMargin: '-45% 0px -45% 0px' });
-    [...chEl.children].forEach((n) => io.observe(n));
-    setCh(0, false);
+  const themeMeta = $('meta[name="theme-color"]');
+  let curName = '', curCols = null, tween = 0;
+  const paint = (cols) => { for (const v of VARS) root.style.setProperty(v, fmt(cols[v])); dispatchEvent(new Event('ln:theme')); };
+  function setTone(name, instant) {
+    if (name === curName) return;
+    const to = tone(name), from = curCols || to;
+    curName = name; root.dataset.tone = name; themeMeta.content = fmt(to['--paper']);
+    cancelAnimationFrame(tween);
+    if (instant || reduced() || !curCols) { curCols = to; paint(to); return; }
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / 700), e = 1 - (1 - k) ** 3, mix = {};
+      for (const v of VARS) mix[v] = from[v].map((x, i) => x + (to[v][i] - x) * e);
+      curCols = mix; paint(mix);
+      if (k < 1) tween = requestAnimationFrame(step);
+    };
+    tween = requestAnimationFrame(step);
   }
-  function setCh(i, play) {
-    if (i === cur && !play) return;
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { cache = {}; const n = curName; curName = ''; setTone(n, true); });
+
+  // ---------- scroll: scene progress, page colour, the nav ----------
+  const scenes = $$('[data-scene]'), washes = $$('[data-wash]'), nav = $('#nav');
+  const navLinks = $$('.nav-links a'), spyIds = navLinks.map((a) => a.getAttribute('href').slice(1));
+  let lastY = scrollY, ticking = false;
+  function frame() {
+    ticking = false;
+    const vh = innerHeight, mid = vh / 2, y = scrollY;
+    // reads first: unpinned (reduced motion) scenes keep --p unset, so everything that reads it shows at rest
+    const rects = pinned() ? scenes.map((s) => s.getBoundingClientRect()) : [];
+    const band = washes.find((w) => { const r = w.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+    let on = '';
+    for (const id of spyIds) { const r = document.getElementById(id).getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) on = id; }
+    // then writes
+    rects.forEach((r, i) => {
+      const s = scenes[i], run = r.height - vh, p = run > 0 ? clamp01(-r.top / run) : (r.top < 0 ? 1 : 0);
+      if (s._p !== p) { s._p = p; s.style.setProperty('--p', p.toFixed(4)); s.dispatchEvent(new CustomEvent('progress', { detail: p })); }
+    });
+    if (band) setTone(band.dataset.wash, !curCols);
+    navLinks.forEach((a, i) => a.setAttribute('aria-current', spyIds[i] === on ? 'true' : 'false'));
+    if (Math.abs(y - lastY) > 8) { nav.classList.toggle('is-min', y > lastY && y > vh * .6); lastY = y; }
+  }
+  const kick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', kick, { passive: true });
+
+  // things that fade in as they arrive
+  const rv = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }, { rootMargin: '0px 0px -12% 0px' });
+  $$('.rv').forEach((n) => rv.observe(n));
+
+  // ---------- hero: pages drift with the pointer, a glass lens follows it ----------
+  const hero = $('#top'), stage = $('.stage', hero), lens = $('.lens', hero);
+  let mx = 0, my = 0, tx = 0, ty = 0, lx = 0, ly = 0, tlx = 0, tly = 0, loop = 0, drifting = false;
+  const heroStep = (now) => {
+    if (drifting) { const b = stage.getBoundingClientRect(), t = now / 1000; tlx = b.width * (.5 + .3 * Math.sin(t * .45)); tly = b.height * (.42 + .1 * Math.sin(t * .8)); }
+    mx += (tx - mx) * .08; my += (ty - my) * .08; lx += (tlx - lx) * .16; ly += (tly - ly) * .16;
+    stage.style.setProperty('--mx', mx.toFixed(4)); stage.style.setProperty('--my', my.toFixed(4));
+    lens.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
+    const busy = drifting || Math.abs(tx - mx) + Math.abs(ty - my) > .0005 || Math.abs(tlx - lx) + Math.abs(tly - ly) > .3;
+    loop = busy ? requestAnimationFrame(heroStep) : 0;
+  };
+  const wake = () => { if (!loop) loop = requestAnimationFrame(heroStep); };
+  if (!reduced()) {
+    if (FINE.matches) {
+      stage.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const b = stage.getBoundingClientRect();
+        tx = (e.clientX - b.left) / b.width - .5; ty = (e.clientY - b.top) / b.height - .5;
+        tlx = e.clientX - b.left; tly = e.clientY - b.top;
+        if (!lens.classList.contains('on')) { lx = tlx; ly = tly; lens.classList.add('on'); }
+        wake();
+      });
+      stage.addEventListener('pointerleave', () => { tx = ty = 0; lens.classList.remove('on'); wake(); });
+    } else {
+      // no pointer to follow: the lens drifts across the name on its own while the hero is on screen
+      new IntersectionObserver(([e]) => { drifting = e.isIntersecting; lens.classList.toggle('on', drifting); if (drifting) wake(); }).observe(hero);
+    }
+  }
+
+  // ---------- statement: words light up as you scroll ----------
+  const st = $('#statement');
+  (function split(node) {
+    for (const n of [...node.childNodes]) {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => { if (!part) return; if (/^\s+$/.test(part)) frag.append(part); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); } });
+        n.replaceWith(frag);
+      } else split(n);
+    }
+  })(st);
+  const words = $$('.w', st); st.style.setProperty('--n', words.length); words.forEach((w, i) => w.style.setProperty('--i', i));
+
+  // ---------- tour: one chapter per stretch of scrolling, the video follows ----------
+  const tour = $('#tour'), tv = $('#tour-video'), titles = $('#ch-titles'), segs = $('#segs');
+  const FALLBACK = [['library', 'Your library', 2], ['tabs', 'Notes in tabs', 10], ['tables', 'Tables, maps and steps', 19.8], ['ask', 'Ask Bookie', 32.6], ['revise', 'Flashcards and quiz', 54.8], ['bookie', "Bookie's tricks", 63.6], ['paper', 'Cut the paper', 81.7], ['looks', 'Dark mode and typeset', 98], ['end', 'End', 112]].map(([id, title, t]) => ({ id, title, t }));
+  let CH = [], cur = -1, tourOn = false;
+  function buildTour(list) {
+    CH = list.map((c, i) => ({ ...c, end: (list[i + 1] || {}).t || c.t + 10 })).filter((c) => c.id !== 'end' && c.title);
+    tour.style.setProperty('--len', (CH.length * .55).toFixed(2));
+    titles.innerHTML = CH.map((c) => `<span>${esc(c.title)}</span>`).join('');
+    segs.innerHTML = CH.map((c, i) => `<button type="button" aria-label="${esc(c.title)}" data-i="${i}"><i></i></button>`).join('');
+    segs.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-i]'); if (!b) return;
+      const i = +b.dataset.i;
+      if (!pinned()) { setCh(i); return; }
+      const top = tour.getBoundingClientRect().top + scrollY + ((i + .5) / CH.length) * (tour.offsetHeight - innerHeight);
+      scrollTo({ top, behavior: 'smooth' });
+    });
+    setCh(pinned() ? Math.min(CH.length - 1, Math.floor((tour._p || 0) * CH.length)) : 0); kick();
+  }
+  function setCh(i) {
+    if (i === cur || !CH[i]) return;
     cur = i;
-    [...chEl.children].forEach((n, k) => n.classList.toggle('on', k === i));
-    [...chips.children].forEach((n, k) => { n.classList.toggle('on', k === i); n.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    [...titles.children].forEach((n, k) => { n.classList.toggle('on', k === i); n.classList.toggle('gone', k < i); });
+    [...segs.children].forEach((n, k) => { if (k === i) n.setAttribute('aria-current', 'step'); else n.removeAttribute('aria-current'); n.firstChild.style.setProperty('--f', k < i ? 1 : 0); });
     try { tv.currentTime = CH[i].t; } catch {}
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) tv.play().catch(() => {});
+    if (tourOn && !reduced()) tv.play().catch(() => {});
   }
+  tour.addEventListener('progress', (e) => { if (pinned() && CH.length) setCh(Math.min(CH.length - 1, Math.floor(e.detail * CH.length))); });
   tv.addEventListener('timeupdate', () => {
     const c = CH[cur]; if (!c) return;
-    if (tv.currentTime >= c.end - 0.15 || tv.currentTime < c.t - 1) tv.currentTime = c.t;
-    bar.style.width = Math.min(100, ((tv.currentTime - c.t) / (c.end - c.t)) * 100) + '%';
+    if (tv.currentTime >= c.end - .15 || tv.currentTime < c.t - 1) tv.currentTime = c.t;
+    const f = segs.children[cur]; if (f) f.firstChild.style.setProperty('--f', clamp01((tv.currentTime - c.t) / (c.end - c.t)).toFixed(3));
   });
-  fetch('assets/chapters.json').then((r) => (r.ok ? r.json() : FALLBACK)).catch(() => FALLBACK).then(build);
+  new IntersectionObserver(([e]) => { tourOn = e.isIntersecting; if (tourOn && !reduced()) tv.play().catch(() => {}); else tv.pause(); }, { threshold: .25 }).observe(tv);
+  fetch('assets/chapters.json').then((r) => (r.ok ? r.json() : FALLBACK)).catch(() => FALLBACK).then(buildTour);
+  // A server that ignores Range requests (python's http.server, for one) can't seek inside the video, so every chapter
+  // would freeze on its first frame. Ask for two bytes as the tour comes near: a real host answers 206 and nothing else
+  // happens; otherwise the answer is the whole file, which then plays from memory, where seeking always works.
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    fetch(tv.currentSrc || tv.src, { headers: { Range: 'bytes=0-1' } }).then((r) => {
+      if (r.status === 206 || !r.ok) { if (r.body) r.body.cancel(); return; }
+      return r.blob().then((blob) => {
+        tv.addEventListener('loadedmetadata', () => {
+          const c = CH[cur]; if (c) { try { tv.currentTime = c.t; } catch {} }
+          if (tourOn && !reduced()) tv.play().catch(() => {});
+        }, { once: true });
+        tv.src = URL.createObjectURL(blob);
+      });
+    }).catch(() => {});   // file:// pages: the browser seeks local files by itself
+  }, { rootMargin: '300% 0px' }).observe(tour);
 
-  // downloads (free): on claude.ai the page asks the viewer to save; elsewhere a plain link
+  // ---------- pages: the gallery's length sets how long the scene lasts ----------
+  const pages = $('#pages'), track = $('#track');
+  function layout() {
+    const dist = Math.max(0, track.scrollWidth - innerWidth);
+    track.style.setProperty('--dist', dist + 'px');
+    pages.style.height = pinned() ? (innerHeight + dist * 1.1) + 'px' : '';
+    kick();
+  }
+  if (FINE.matches && !reduced()) {
+    for (const f of $$('[data-tilt]')) {
+      const t = f.firstElementChild;
+      f.addEventListener('pointermove', (e) => { const b = f.getBoundingClientRect(), h = t.offsetHeight || b.height; t.style.setProperty('--rx', (((e.clientX - b.left) / b.width - .5) * 16).toFixed(2) + 'deg'); t.style.setProperty('--ry', ((.5 - clamp01((e.clientY - b.top) / h)) * 16).toFixed(2) + 'deg'); });
+      f.addEventListener('pointerleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+    }
+  }
+
+  // ---------- phone: the drawing builds itself ----------
+  const phone = $('#phone'), parts = $$('[data-k]', phone).map((el) => { const [a, b] = el.dataset.k.split(' ').map(Number); return { el, a, b }; });
+  const drawPhone = (p) => { for (const { el, a, b } of parts) el.style.setProperty('--k', clamp01((p - a) / (b - a)).toFixed(3)); };
+  phone.addEventListener('progress', (e) => { if (pinned()) drawPhone(e.detail); });
+  if (!pinned()) drawPhone(1);
+
+  // ---------- Bookie: his eyes follow you, the trick dock magnifies like a Dock ----------
+  const big = $('.bk-big'), eyes = $$('.eye', big);
+  let bigOn = false;
+  new IntersectionObserver(([e]) => { bigOn = e.isIntersecting; }).observe(big);
+  if (!reduced()) addEventListener('pointermove', (e) => {
+    if (!bigOn) return;
+    const m = big.getScreenCTM(); if (!m) return;
+    for (const g of eyes) {
+      const ex = m.a * +g.dataset.cx + m.e, ey = m.d * +g.dataset.cy + m.f;
+      const dx = e.clientX - ex, dy = e.clientY - ey, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 240);
+      g.style.transform = `translate(${((dx / d) * k * 2.6).toFixed(2)}px, ${((dy / d) * k * 2.2).toFixed(2)}px)`;
+    }
+  }, { passive: true });
+  const dock = $('#dock'), dockBtns = $$('button', dock);
+  if (FINE.matches && !reduced()) {
+    let centres = null;
+    dock.addEventListener('pointerenter', () => { dock.classList.remove('settle'); centres = dockBtns.map((b) => { const r = b.getBoundingClientRect(); return r.left + r.width / 2; }); });
+    dock.addEventListener('pointermove', (e) => {
+      if (!centres || innerWidth < 900) return;
+      dockBtns.forEach((b, i) => { const d = Math.abs(e.clientX - centres[i]) / 190; b.style.setProperty('--s', (1 + .38 * Math.max(0, 1 - d * d)).toFixed(3)); });
+    });
+    dock.addEventListener('pointerleave', () => { dock.classList.add('settle'); dockBtns.forEach((b) => b.style.setProperty('--s', 1)); centres = null; });
+  }
+  const hint = $('#try-hint');
+  dock.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-trick]'); if (!b) return;
+    const ok = window.Bookie && window.Bookie.perform && window.Bookie.perform(b.dataset.trick);
+    hint.textContent = ok ? 'Watch the corner.' : (b.dataset.trick === 'cut' ? 'Paper needs WebGL, which this browser has off.' : 'Bookie is busy. Try again in a second.');
+  });
+
+  // ---------- numbers count up when they arrive ----------
+  const counters = $$('[data-to]');
+  const countUp = (el) => {
+    const to = +el.dataset.to, dec = +el.dataset.dec, suf = el.dataset.suffix || '';
+    if (reduced()) { el.textContent = to.toFixed(dec) + suf; return; }
+    const t0 = performance.now();
+    const step = (now) => { const k = Math.min(1, (now - t0) / 1500), e = 1 - (1 - k) ** 4; el.textContent = (to * e).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if (!reduced()) counters.forEach((el) => { el.textContent = (0).toFixed(+el.dataset.dec) + (el.dataset.suffix || ''); });
+  const cio = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } }, { threshold: .8 });
+  counters.forEach((el) => cio.observe(el));
+
+  // ---------- download: one card for your system, links for the rest ----------
   const OS = {
     windows: ['Windows', '10 or 11', '<path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z" fill="currentColor"/>'],
     macos: ['macOS', '12 Monterey or newer', '<path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.5.9-1.4 1.3-2.8 1.3-2.8s-2.6-1-2.6-4.1zM14 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z" fill="currentColor"/>'],
-    linux: ['Linux', 'Ubuntu, Fedora, Arch…', '<path d="M12 2.5c-2.2 0-3.4 1.9-3.4 4.4 0 1.5.5 2.6.5 3.6 0 1-2.6 3.6-3.4 6.1-.5 1.6.3 2.5 1 2.8.9.4 1.4 1.6 2.9 1.6h4.8c1.5 0 2-1.2 2.9-1.6.7-.3 1.5-1.2 1-2.8-.8-2.5-3.4-5.1-3.4-6.1 0-1 .5-2.1.5-3.6 0-2.5-1.2-4.4-3.4-4.4z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10.5" cy="7" r=".9" fill="currentColor"/><circle cx="13.5" cy="7" r=".9" fill="currentColor"/>'],
-    source: ['Source code', 'For developers', '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
+    linux: ['Linux', 'Ubuntu, Fedora, Arch and others', '<path d="M12 2.5c-2.2 0-3.4 1.9-3.4 4.4 0 1.5.5 2.6.5 3.6 0 1-2.6 3.6-3.4 6.1-.5 1.6.3 2.5 1 2.8.9.4 1.4 1.6 2.9 1.6h4.8c1.5 0 2-1.2 2.9-1.6.7-.3 1.5-1.2 1-2.8-.8-2.5-3.4-5.1-3.4-6.1 0-1 .5-2.1.5-3.6 0-2.5-1.2-4.4-3.4-4.4z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10.5" cy="7" r=".9" fill="currentColor"/><circle cx="13.5" cy="7" r=".9" fill="currentColor"/>'],
+    source: ['Source code', 'For developers', ''],
   };
+  const PHONE_ICON = '<path d="M8.5 2.8h7A1.7 1.7 0 0 1 17.2 4.5v15a1.7 1.7 0 0 1-1.7 1.7h-7a1.7 1.7 0 0 1-1.7-1.7v-15A1.7 1.7 0 0 1 8.5 2.8Z M10.8 18.2h2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  const yours = (() => {
+    const ua = navigator.userAgent || '', pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (/Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(pf) && navigator.maxTouchPoints > 1)) return 'phone';
+    if (/Win/i.test(pf) || /Windows/i.test(ua)) return 'windows';
+    if (/Mac/i.test(pf)) return 'macos';
+    if (/Linux|X11|CrOS/i.test(pf + ua)) return 'linux';
+    return '';
+  })();
   const FALLBACK_DL = { version: '0.1.0', files: ['windows', 'macos', 'linux', 'source'].map((os) => ({ name: `LectureNotes-0.1.0-${os}.zip`, os })) };
-  const saver = window.claude && window.claude.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+  let saver = null;   // set when the host page offers to save files (a preview copy); otherwise links download by themselves
+  if (window.claude && window.claude.use) window.claude.use('downloads').then((d) => { saver = d; }, () => {});
+  const href = (f) => `downloads/${encodeURIComponent(f.name)}`;
   function renderDownloads(meta) {
-    const box = $('#downloads');
-    const phoneCard = `<div class="sheet dl"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.8h7A1.7 1.7 0 0 1 17.2 4.5v15a1.7 1.7 0 0 1-1.7 1.7h-7a1.7 1.7 0 0 1-1.7-1.7v-15A1.7 1.7 0 0 1 8.5 2.8Z M10.8 18.2h2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><h3>Phone &amp; tablet</h3>
-        <p class="meta">iPhone, iPad, Android · no download needed</p>
-        <p class="meta">Install the app on your computer, then scan its QR code with your phone or tablet to use it as the microphone. The computer writes the notes.</p>
-        <a class="btn" href="#phone">How it works</a><p class="msg"></p></div>`;
-    box.innerHTML = phoneCard + meta.files.filter((f) => OS[f.os]).map((f) => {
-      const [label, sub, path] = OS[f.os];
-      const size = f.size ? `${(f.size / 1e6).toFixed(1)} MB` : '';
-      return `<div class="sheet dl"><svg class="os" viewBox="0 0 24 24" aria-hidden="true">${path}</svg><h3>${esc(label)}</h3>
-        <p class="meta">${esc(sub)}${size ? ' · ' + esc(size) : ''} · v${esc(meta.version)}</p>
-        ${f.sha256 ? `<p class="meta" title="SHA-256 of the zip">sha256 ${esc(f.sha256.slice(0, 16))}…</p>` : ''}
-        <a class="btn ${f.os === 'source' ? '' : 'ink'}" href="downloads/${encodeURIComponent(f.name)}" download data-file="${esc(f.name)}">Download${f.os === 'source' ? ' source' : ''}</a>
+    const box = $('#downloads'), files = meta.files.filter((f) => OS[f.os]);
+    const main = yours === 'phone' ? null : (files.find((f) => f.os === yours) || files.find((f) => f.os !== 'source'));
+    let card;
+    if (main) {
+      const [label, sub, icon] = OS[main.os];
+      const size = main.size ? `${(main.size / 1e6).toFixed(0)} MB` : '';
+      card = `<div class="dl-card glass" data-glass data-bezel="22" data-blur="9"><svg class="os" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><h3>${esc(label)}</h3>
+        <p class="meta">${['Free', sub, size, 'v' + meta.version].filter(Boolean).map(esc).join(' · ')}</p>
+        <a class="btn btn-primary" data-magnet href="${href(main)}" download data-file="${esc(main.name)}">Download for ${esc(label)}</a>
         <p class="msg" aria-live="polite"></p></div>`;
-    }).join('');
+    } else {
+      card = `<div class="dl-card glass" data-glass data-bezel="22" data-blur="9"><svg class="os" viewBox="0 0 24 24" aria-hidden="true">${PHONE_ICON}</svg><h3>On your phone</h3>
+        <p class="meta">Install it on your computer, then pair your phone as the microphone.</p>
+        <a class="btn btn-primary" data-magnet href="#phone">How it works</a><p class="msg"></p></div>`;
+    }
+    const rest = files.filter((f) => f !== main).map((f) => `<a href="${href(f)}" download data-file="${esc(f.name)}">${esc(f.os === 'source' ? 'Source code' : OS[f.os][0])}</a>`);
+    box.innerHTML = `${card}<p class="others">${main ? 'Also for ' : 'For '}${rest.join('<span class="sep" aria-hidden="true">·</span>')}</p>`;
+    refresh();
     box.addEventListener('click', async (e) => {
-      const a = e.target.closest('a[data-file]');
-      if (!a) return;
-      const dl = await Promise.race([saver, new Promise((r) => setTimeout(() => r(null), 200))]);
-      if (!dl) return;   // ordinary website: the link downloads by itself
+      const a = e.target.closest('a[data-file]'); if (!a) return;
+      const dl = saver;
+      if (!dl) return;   // an ordinary website: the link downloads by itself
       e.preventDefault();
-      const msg = a.parentElement.querySelector('.msg');
-      msg.className = 'msg'; msg.textContent = 'Preparing…';
+      const msg = $('.dl-card .msg', box);
+      msg.className = 'msg'; msg.textContent = 'Preparing...';
       try {
-        const blob = await (await fetch(a.getAttribute('href'))).blob();
+        const r = await fetch(a.getAttribute('href'));
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const blob = await r.blob();
         await dl.save({ filename: a.dataset.file, data: blob });
         msg.textContent = 'Saved. Unzip it and open the README.';
       } catch (err) {
@@ -687,36 +657,103 @@ window.BOOKIE_CONFIG = {
         msg.textContent = err && err.code === 'declined' ? 'Not saved.' : 'Could not save here. Try again in a moment.';
       }
     });
-  }
-  fetch('downloads/downloads.json').then((r) => (r.ok ? r.json() : FALLBACK_DL)).catch(() => FALLBACK_DL).then((meta) => {
-    renderDownloads(meta);
-    // where the zips aren't hosted (the claude.ai preview), say so instead of offering a broken link
-    const first = $('#downloads a[data-file]');
-    if (!first) return;
+    // where the zips aren't hosted (a preview copy of the page), say so instead of offering broken links
+    const first = $('a[data-file]', box); if (!first) return;
     fetch(first.getAttribute('href'), { method: 'HEAD' }).then((r) => r.ok).catch(() => false).then((ok) => {
       if (ok) return;
-      for (const a of $('#downloads').querySelectorAll('a[data-file]')) {
-        const span = document.createElement('span');
-        span.className = 'btn'; span.setAttribute('aria-disabled', 'true'); span.style.opacity = '.55'; span.style.cursor = 'default'; span.style.boxShadow = 'none';
-        span.textContent = 'Not in this preview';
-        a.replaceWith(span);
+      for (const a of $$('a[data-file]', box)) {
+        const s = document.createElement('span'); s.textContent = a.classList.contains('btn') ? 'Not in this preview' : a.textContent;
+        if (a.classList.contains('btn')) { s.className = 'btn btn-primary'; s.setAttribute('aria-disabled', 'true'); }
+        a.replaceWith(s);
       }
-      const note = document.createElement('p');
-      note.className = 'try-hint';
-      note.textContent = 'This preview of the site cannot host zip files. The downloads are live on the full site.';
-      $('#downloads').after(note);
+      const m = $('.dl-card .msg', box); if (m) m.textContent = 'The downloads are live on the full site.';
     });
-  });
+  }
+  fetch('downloads/downloads.json').then((r) => (r.ok ? r.json() : FALLBACK_DL)).catch(() => FALLBACK_DL).then(renderDownloads);
 
-  // Bookie's trick buttons
-  const hint = $('#try-hint');
-  $('#tricks').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-trick]');
-    if (!b) return;
-    const ok = window.Bookie && window.Bookie.perform && window.Bookie.perform(b.dataset.trick);
-    hint.textContent = ok ? 'Watch the bottom corner.' : (b.dataset.trick === 'cut' ? 'Paper effects need WebGL, which this browser has off.' : 'Bookie is busy. Try again in a second.');
-  });
-}
+  // ---------- scrolling: wheel and trackpad glide, and magnets ----------
+  // Wheel and trackpad scrolling is moved from here, in the same frame as the scenes it drives, so slow scrolls stay
+  // smooth instead of the scenes trailing the page by a frame; each gesture also travels further than the system
+  // default (WHEEL). Magnets sit on the views worth stopping at: the top, the statement fully lit, each tour chapter,
+  // each page of the gallery, the phone drawing finished, the top of every section. Like a speedcube's, they finish a
+  // move: a gesture that ends within PULL of the next magnet in its direction settles onto it, and one that overshoots a
+  // magnet by less than BACK eases back. Anything else stays where it was left, so small steps never get undone. Touch,
+  // keyboard and scrollbar scrolling stay native and get the same magnets when they stop. Off for reduced motion.
+  const WHEEL = 1.1, PULL = .42, BACK = .12;   // gesture gain; reach ahead and behind, in screens
+  let gy = scrollY, gt = scrollY, rest = scrollY, sraf = 0, sLast = 0, wheeling = false, dirW = 1, idle = 0, quietUntil = 0;
+  const maxY = () => root.scrollHeight - innerHeight;
+  const docY = (el) => el.getBoundingClientRect().top + scrollY;
+  function magnets() {
+    const vh = innerHeight, out = [0];
+    for (const sc of scenes) {
+      const top = docY(sc), run = sc.offsetHeight - vh;
+      if (run <= 0 || sc === hero) { out.push(top); continue; }   // the hero's end is an empty screen
+      if (sc === tour) { if (CH.length) CH.forEach((c, i) => out.push(top + ((i + .5) / CH.length) * run)); else out.push(top); }
+      else if (sc === pages) {
+        const dist = track.scrollWidth - innerWidth;
+        out.push(top, top + run);
+        if (dist > 0) for (const f of track.querySelectorAll('figure')) out.push(top + clamp01((f.offsetLeft + f.offsetWidth / 2 - innerWidth / 2) / dist) * run);
+      } else out.push(top + run);   // reveals (the statement, the phone): where they are complete
+    }
+    for (const b of $$('main > .block, .footer')) { const top = docY(b), h = b.offsetHeight; out.push(top); if (h > vh * 1.05) out.push(top + h - vh); }
+    const end = maxY();
+    return out.map((y) => Math.max(0, Math.min(end, Math.round(y))));
+  }
+  function stop() { cancelAnimationFrame(sraf); sraf = 0; sLast = 0; }
+  function glide(now) {
+    const dt = sLast ? Math.min(50, now - sLast) : 16; sLast = now;
+    gy += (gt - gy) * (1 - Math.exp(-dt / 90));
+    if (Math.abs(gt - gy) < .5) gy = gt;
+    scrollTo({ top: gy, behavior: 'instant' });   // 'instant' overrides the stylesheet's smooth scrolling
+    frame();
+    if (gy !== gt) sraf = requestAnimationFrame(glide); else { sraf = 0; sLast = 0; }
+  }
+  function settle() {
+    const fromWheel = wheeling;
+    wheeling = false;
+    if (reduced()) return;
+    const vh = innerHeight, dir = fromWheel ? dirW : Math.sign(gt - rest) || 1;
+    let best = null, bd = Infinity;
+    for (const m of magnets()) {
+      const far = Math.abs(m - gt), ahead = (m - gt) * dir >= 0;
+      if (far <= vh * (ahead ? PULL : BACK) && far < bd) { bd = far; best = m; }
+    }
+    rest = best === null ? gt : best;
+    if (best === null || bd < 1) return;
+    if (!sraf) gy = scrollY;
+    gt = best; quietUntil = performance.now() + 350;
+    if (!sraf) sraf = requestAnimationFrame(glide);
+  }
+  addEventListener('wheel', (e) => {
+    if (reduced() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // pinch zoom, sideways swipes: native
+    if (e.target.closest && e.target.closest('textarea, select, [data-own-scroll]')) return;
+    e.preventDefault();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    if (dy) dirW = Math.sign(dy);
+    if (performance.now() < quietUntil && Math.abs(dy) < 4) return;   // the last of a fling after a magnet caught it
+    quietUntil = 0;
+    if (!sraf) gy = gt = scrollY;
+    gt = Math.max(0, Math.min(maxY(), gt + dy * WHEEL));
+    wheeling = true;
+    if (!sraf) sraf = requestAnimationFrame(glide);
+    clearTimeout(idle); idle = setTimeout(settle, 140);   // a pause ends the gesture
+  }, { passive: false });
+  // A small jump while gliding is the browser keeping content in place after a layout shift: carry the glide along.
+  // A big one is someone else scrolling (scrollbar, keyboard, a link): let go and follow them.
+  addEventListener('scroll', () => {
+    const off = scrollY - gy;
+    if (sraf && Math.abs(off) > 3) { if (Math.abs(off) < 80) { gy += off; gt += off; rest += off; } else { stop(); rest = scrollY; } }
+    if (!sraf) gy = gt = scrollY;
+  }, { passive: true });
+  addEventListener('touchstart', () => { if (sraf) stop(); }, { passive: true });
+  const ended = () => { if (!sraf && !wheeling && Math.abs(scrollY - rest) > 3) { gt = scrollY; settle(); } };
+  if ('onscrollend' in window) addEventListener('scrollend', ended);
+  else { let t = 0; addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(ended, 160); }, { passive: true }); }
+
+  addEventListener('resize', layout);
+  layout(); frame();
+  if (document.fonts) document.fonts.ready.then(() => { layout(); refresh(); });
+});
 </script>
 </body>
 </html>
