@@ -5,25 +5,179 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>LectureNotes: proper notes from every lecture</title>
-<meta name="description" content="Record a lecture and get proper notes: pages with tables, concept maps, flashcards and a quiz, and Bookie, who answers questions about it. Free for Windows, macOS and Linux. Runs on your own computer.">
+<meta name="description" content="Record a lecture and get proper notes: tables, concept maps, flashcards and a quiz. Free for Windows, macOS and Linux, and it runs offline on your laptop.">
 <link rel="canonical" href="https://count-halflight.github.io/lecturenotes-site/">
 <meta name="theme-color" content="#f0532f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LectureNotes">
-<meta property="og:title" content="LectureNotes by Halflight">
+<meta property="og:title" content="LectureNotes: proper notes from every lecture">
 <meta property="og:description" content="Proper notes from every lecture, made on your own laptop. Free, and the recording never leaves it.">
 <meta property="og:url" content="https://count-halflight.github.io/lecturenotes-site/">
 <meta property="og:image" content="https://count-halflight.github.io/lecturenotes-site/assets/poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="LectureNotes showing a lecture's notes in tabs">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LectureNotes: proper notes from every lecture">
+<meta name="twitter:description" content="Proper notes from every lecture, made on your own laptop. Free, and the recording never leaves it.">
+<meta name="twitter:image" content="https://count-halflight.github.io/lecturenotes-site/assets/poster.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='2' y='2' width='30' height='30' rx='5' fill='%23d4553d' stroke='%231e2028' stroke-width='2'/%3E%3Crect x='3' y='3' width='4' height='28' fill='%23a93d2a'/%3E%3Cellipse cx='13' cy='15' rx='2.4' ry='3.1' fill='%231e2028'/%3E%3Cellipse cx='23' cy='15' rx='2.4' ry='3.1' fill='%231e2028'/%3E%3Cpath d='M14.5 22q3.5 3 7 0' stroke='%231e2028' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/font-newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/font-hanken.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/bookie.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LectureNotes", "applicationCategory": "EducationalApplication",
- "operatingSystem": "Windows, macOS, Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
- "publisher": {"@type": "Organization", "name": "Halflight"}, "url": "https://count-halflight.github.io/lecturenotes-site/"}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://count-halflight.github.io/lecturenotes-site/#app",
+   "name": "LectureNotes",
+   "url": "https://count-halflight.github.io/lecturenotes-site/",
+   "description": "Record a lecture and get proper notes: tables, concept maps, flashcards and a quiz. Free for Windows, macOS and Linux, and it runs offline on your laptop.",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Windows, macOS, Linux",
+   "downloadUrl": "https://count-halflight.github.io/lecturenotes-site/#get",
+   "screenshot": "https://count-halflight.github.io/lecturenotes-site/assets/page-overview.webp",
+   "softwareRequirements": "Python 3.10 to 3.12, ffmpeg",
+   "memoryRequirements": "8 GB RAM",
+   "storageRequirements": "4 GB",
+   "featureList": [
+    "Transcribes lectures on your own computer, offline",
+    "Notes with tabs, tables, concept maps, definitions and formulas",
+    "Flashcards and a quiz",
+    "Bookie answers questions about the lecture, with timestamps",
+    "Record on a phone or iPad over Wi-Fi",
+    "LectureNotes Web runs in Chrome or Edge"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://count-halflight.github.io/lecturenotes-site/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://count-halflight.github.io/lecturenotes-site/#org",
+   "name": "Halflight",
+   "url": "https://count-halflight.github.io/lecturenotes-site/"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "LectureNotes tour",
+   "description": "The whole app in two minutes, chapter by chapter: library, notes in tabs, tables, Bookie answering a question, flashcards, the paper desk.",
+   "thumbnailUrl": "https://count-halflight.github.io/lecturenotes-site/assets/poster.jpg",
+   "contentUrl": "https://count-halflight.github.io/lecturenotes-site/assets/demo.mp4",
+   "uploadDate": "2026-12-05T13:39:07Z",
+   "duration": "PT1M53S"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. No trial, no account, no limits. It runs on your computer, so there is no server to pay for."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does anything get uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The only network use is the one-time model download, about 3.3 GB."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How good is it with accents?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The speech engine was built and measured on accented English lectures. Words it is unsure of are marked so you can fix them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can it make things up?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Notes are checked against the transcript and every line links to the moment it was said. Anything the model adds is labelled AI."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it slow my laptop down?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It keeps up with a live lecture on a 4-core CPU. Notes take a few minutes after you press Stop."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it legal to record my lectures?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually, with permission. The app asks you to confirm first. Read Recording and consent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I make Bookie stop?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Settings, Bookie: lively, playful, calm or hidden. Calm keeps the answers and drops the tricks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on a phone or iPad?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "As the microphone, yes: pair it with the app on your computer and record in the phone's browser; the computer does the work at full quality. On its own, no: the models need a computer. Record with the phone's recorder and send the file to the app or LectureNotes Web afterwards."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use it in the browser?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, LectureNotes Web runs in Chrome or Edge on a laptop. It uses smaller models, so notes are simpler and it is slower, and the recording is always deleted once it has been transcribed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to my recordings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They stay on your computer, and you choose when the audio is deleted: while recording, once the notes are made, after 7 or 30 days, or never. Deleted audio is overwritten before it is removed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Meetings too?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Meeting mode finds the speakers and writes minutes with decisions and action items."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What can I export?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Notes and transcripts as PDF, Word, HTML, Markdown or text; flashcards for Anki; a whole course as one file to share with classmates."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <script>
   // scenes pin and animate only with scripts on and motion allowed; without either the page reads top to bottom
@@ -45,6 +199,7 @@
 .hero { --len: .75; }
 .hero .stage { min-height: 100svh; }
 .hero-copy { position: relative; z-index: 2; padding: 0 var(--gut); transform: translateY(calc(var(--p, 0) * -14vh)) scale(calc(1 - var(--p, 0) * .2)); opacity: calc(1 - var(--p, 0) * 1.7); }
+.hero-h > span { display: block; }
 .hero .tagline { margin-top: clamp(16px, 2.2vw, 28px); }
 .hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
 .hero .fine { margin-top: 20px; color: var(--fg-2); }
@@ -163,6 +318,17 @@ html:not(.pin) .track > * { scroll-snap-align: center; }
 .faq summary::after { content: ''; position: absolute; right: 10px; top: 50%; width: 14px; height: 14px; background: linear-gradient(currentColor 0 0) center / 14px 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 14px no-repeat; transform: translateY(-50%); transition: transform .35s var(--ease-out); }
 .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
 .faq details p { max-width: 32em; margin: 0 auto; padding: 0 24px 26px; color: var(--fg-2); text-wrap: pretty; }
+.faq .more-q > summary { color: var(--fg-2); }
+.faq .faq-more { padding-bottom: 18px; }
+.faq .faq-more details:last-child { border-bottom: 0; }
+.faq .how-body { max-width: 34em; margin: 0 auto; padding: 0 24px 30px; text-align: left; color: var(--fg-2); text-wrap: pretty; }
+.faq .how-body h3 { margin: 26px 0 8px; font: 600 clamp(17px, 1.5vw, 19px)/1.3 var(--f-ui); letter-spacing: -0.01em; color: var(--fg); }
+.faq .how-body h3:first-child { margin-top: 4px; }
+.faq .how-body p { max-width: none; margin: 0 0 10px; padding: 0; }
+.faq .how-body ul, .faq .how-body ol { margin: 0 0 10px; padding-left: 1.25em; }
+.faq .how-body li { margin: 5px 0; }
+.faq .how-body a { color: var(--fg); }
+.faq .how-body code { font-size: .92em; }
 
 @media (max-width: 760px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
@@ -197,8 +363,7 @@ html:not(.pin) .track > * { scroll-snap-align: center; }
         <img class="f4" src="assets/page-glossary.webp" alt="" width="900" height="1125">
       </div>
       <div class="hero-copy">
-        <h1 class="display">LectureNotes</h1>
-        <p class="tagline">Proper notes from every lecture.</p>
+        <h1 class="hero-h"><span class="display">LectureNotes</span> <span class="tagline">Proper notes from every lecture.</span></h1>
         <div class="actions">
           <a class="btn btn-primary" href="#get" data-magnet>Download free</a>
           <a class="btn glass" href="#tour" data-glass data-magnet>Watch the tour</a>
@@ -329,6 +494,58 @@ html:not(.pin) .track > * { scroll-snap-align: center; }
       <details><summary>Can it make things up?</summary><p>Notes are checked against the transcript and every line links to the moment it was said. Anything the model adds is labelled AI.</p></details>
       <details><summary>Will it slow my laptop down?</summary><p>It keeps up with a live lecture on a 4-core CPU. Notes take a few minutes after you press Stop.</p></details>
       <details><summary>Is it legal to record my lectures?</summary><p>Usually, with permission. The app asks you to confirm first. Read <a href="legal.html#recording">Recording and consent</a>.</p></details>
+      <details class="more-q how"><summary>How LectureNotes works</summary><div class="how-body">
+        <h3>Notes that look like notes</h3>
+        <p>Built on what study research says works: recall cues, a summary in your words, diagrams next to the text. Every line links back to the second it was said, and the pages look handwritten, or typeset if you prefer.</p>
+        <ul>
+          <li>Comparisons become tables: "Legal for UDP but illegal for TCP" turns into a two-column table you can read at a glance.</li>
+          <li>One tab per topic: an overview with an At a glance table, a page per part, a glossary and a wrap-up. No endless scroll.</li>
+          <li>Concept maps, steps and key numbers: each part gets a map of its main ideas, numbered steps become a flow, and the big figures stand out.</li>
+          <li>Test yourself on every page: cover it, answer the questions out loud and tick them off.</li>
+        </ul>
+        <h3>Bookie's four modes</h3>
+        <p>Bookie answers questions from the lecture, with the timestamps to prove it, and says so when the lecture doesn't cover something. Choose how lively he is in Settings:</p>
+        <ul>
+          <li>Lively: tricks every minute or so, for when revision needs company.</li>
+          <li>Playful, the default: answers, cheers you on, a rare trick.</li>
+          <li>Calm: answers and stays put. No tricks.</li>
+          <li>Hidden: gone. The assistant still works.</li>
+        </ul>
+        <h3>Record on your phone or iPad</h3>
+        <p>Pair your phone with the app on your computer by scanning a QR code. It records in its browser and sends the audio straight to the computer over your Wi-Fi, and the computer writes everything at full quality.</p>
+        <ol>
+          <li>On the computer: Settings, Record on your phone or iPad, Turn on phone mode.</li>
+          <li>On the phone: scan the QR code, accept the one-time security warning, tap Record live.</li>
+          <li>Keep the screen on. The app keeps both devices awake while it records, and nothing is kept on the phone.</li>
+        </ol>
+        <p>Only taking your phone to the lecture? Record with its own recorder (Voice Memos on iPhone and iPad, Recorder on Android), then send the file to the app at home or drop it into LectureNotes Web. The notes still need a computer, because the models are too big for a phone.</p>
+        <h3>Try it in your browser</h3>
+        <p>LectureNotes Web is a lighter version that runs inside Chrome or Edge on your laptop. Drop a recording, tick that you have permission, and the browser writes notes, flashcards and a quiz on your own computer. Nothing is uploaded, and the recording is deleted as soon as it has been transcribed.</p>
+        <ul>
+          <li>Install: nothing for Web, where 0.6 to 1 GB of models load the first time; an installer for the app.</li>
+          <li>Recording: Web takes a file; the app records live, through phone mode or from a file.</li>
+          <li>Notes: Web uses smaller models, so its notes are simpler and slower to make; the app runs the full engine.</li>
+        </ul>
+        <p><a href="web/">Open LectureNotes Web</a></p>
+        <h3>Your lectures never leave your laptop</h3>
+        <p>Speech recognition and the notes model both run on your computer: the Accent Intelligence Engine on the CPU, and Qwen3.5 4B through llama.cpp. Your library is a folder in your home directory. The only download is the models, once, about 3.3 GB. After that it works with the Wi-Fi off.</p>
+        <p>You decide how long the audio exists: deleted while you record, once everything is generated, after 7 or 30 days, or kept. The transcript and notes stay either way.</p>
+        <h3>What you need to install it</h3>
+        <p>Pick your system, unzip and double-click the installer. It sets everything up in its own folder and puts LectureNotes on your desktop.</p>
+        <ul>
+          <li>Python 3.10 to 3.12, from python.org. The installer checks for it and tells you what to do.</li>
+          <li>ffmpeg. Windows: <code>winget install Gyan.FFmpeg</code>. macOS: <code>brew install ffmpeg</code>.</li>
+          <li>8 GB of RAM and 4 GB of disk for the models. Any recent laptop works; no graphics card needed.</li>
+        </ul>
+      </div></details>
+      <details class="more-q"><summary>More questions</summary><div class="faq-more">
+        <details><summary>Can I make Bookie stop?</summary><p>Yes. Settings, Bookie: lively, playful, calm or hidden. Calm keeps the answers and drops the tricks.</p></details>
+        <details><summary>Does it work on a phone or iPad?</summary><p>As the microphone, yes: pair it with the app on your computer and record in the phone's browser; the computer does the work at full quality. On its own, no: the models need a computer. Record with the phone's recorder and send the file to the app or LectureNotes Web afterwards.</p></details>
+        <details><summary>Can I use it in the browser?</summary><p>Yes, LectureNotes Web runs in Chrome or Edge on a laptop. It uses smaller models, so notes are simpler and it is slower, and the recording is always deleted once it has been transcribed.</p></details>
+        <details><summary>What happens to my recordings?</summary><p>They stay on your computer, and you choose when the audio is deleted: while recording, once the notes are made, after 7 or 30 days, or never. Deleted audio is overwritten before it is removed.</p></details>
+        <details><summary>Meetings too?</summary><p>Yes. Meeting mode finds the speakers and writes minutes with decisions and action items.</p></details>
+        <details><summary>What can I export?</summary><p>Notes and transcripts as PDF, Word, HTML, Markdown or text; flashcards for Anki; a whole course as one file to share with classmates.</p></details>
+      </div></details>
     </div>
   </section>
 </main>
