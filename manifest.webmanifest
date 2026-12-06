@@ -1,0 +1,16 @@
+{
+  "name": "LectureNotes",
+  "short_name": "LectureNotes",
+  "description": "Record a lecture and get proper notes: tables, concept maps, flashcards and a quiz. Free for Windows, macOS and Linux, and it runs offline on your laptop.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f6f0e6",
+  "theme_color": "#f0532f",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

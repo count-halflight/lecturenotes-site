@@ -4,7 +4,7 @@
    Colour comes in flat tones. Each tone pairs a paper colour with inks that pass WCAG AA on it; the home page moves
    the whole page from tone to tone as you scroll (see index.html), the other pages sit on cream. */
 
-@font-face { font-family: 'Newsreader'; src: url(fonts/font-newsreader.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url(fonts/font-newsreader.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Hanken Grotesk'; src: url(fonts/font-hanken.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 /* Bookie's speech and thought bubbles wear the page's button colours, which change with every band and always
    contrast with it (bookie.css is copied from the app, so this overrides it; html raises it above that file). */

@@ -4,6 +4,7 @@ Fonts on the LectureNotes website (site/assets/fonts/font-*.woff2), each license
 font-newsreader*.woff2: Newsreader. Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
 font-hanken*.woff2: Hanken Grotesk. Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
   Both are the upright Latin web subsets served by Google Fonts (variable weight; Newsreader also variable optical size).
+  Newsreader here is instanced with fontTools to weight 400 and optical sizes 18 to 72, the only ones the site uses (permitted by the OFL; the font has no Reserved Font Name).
 
 Copied from the app (Fontsource Latin / Latin-Extended web subsets, v5.3):
 font-young.woff2: Young Serif. Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)
