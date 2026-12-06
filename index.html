@@ -677,10 +677,10 @@ addEventListener('DOMContentLoaded', () => {
   // default (WHEEL). Magnets sit on the views worth stopping at: the top, the statement fully lit, each tour chapter,
   // each page of the gallery, the phone drawing finished, the top of every section. Like a speedcube's, they finish a
   // move: a gesture that ends within PULL of the next magnet in its direction settles onto it, and one that overshoots a
-  // magnet by less than BACK eases back. Anything else stays where it was left, so small steps never get undone. Touch,
+  // magnet it crossed by less than BACK eases back. Anything else stays where it was left, so small steps never get undone. Touch,
   // keyboard and scrollbar scrolling stay native and get the same magnets when they stop. Off for reduced motion.
   const WHEEL = 1.1, PULL = .42, BACK = .12;   // gesture gain; reach ahead and behind, in screens
-  let gy = scrollY, gt = scrollY, rest = scrollY, sraf = 0, sLast = 0, wheeling = false, dirW = 1, idle = 0, quietUntil = 0;
+  let gy = scrollY, gt = scrollY, rest = scrollY, g0 = scrollY, sraf = 0, sLast = 0, wheeling = false, dirW = 1, idle = 0, quietUntil = 0;
   const maxY = () => root.scrollHeight - innerHeight;
   const docY = (el) => el.getBoundingClientRect().top + scrollY;
   function magnets() {
@@ -712,11 +712,12 @@ addEventListener('DOMContentLoaded', () => {
     const fromWheel = wheeling;
     wheeling = false;
     if (reduced()) return;
-    const vh = innerHeight, dir = fromWheel ? dirW : Math.sign(gt - rest) || 1;
+    const vh = innerHeight, start = fromWheel ? g0 : rest, dir = fromWheel ? dirW : Math.sign(gt - rest) || 1;
     let best = null, bd = Infinity;
     for (const m of magnets()) {
-      const far = Math.abs(m - gt), ahead = (m - gt) * dir >= 0;
-      if (far <= vh * (ahead ? PULL : BACK) && far < bd) { bd = far; best = m; }
+      // ahead: the next stop in the gesture's direction. Behind: only one this gesture crossed, never the one it left.
+      const far = Math.abs(m - gt), ahead = (m - gt) * dir >= 0, crossed = (m - start) * dir > 1;
+      if ((ahead ? far <= vh * PULL : crossed && far <= vh * BACK) && far < bd) { bd = far; best = m; }
     }
     rest = best === null ? gt : best;
     if (best === null || bd < 1) return;
@@ -732,6 +733,7 @@ addEventListener('DOMContentLoaded', () => {
     if (dy) dirW = Math.sign(dy);
     if (performance.now() < quietUntil && Math.abs(dy) < 4) return;   // the last of a fling after a magnet caught it
     quietUntil = 0;
+    if (!wheeling) g0 = sraf ? gy : scrollY;   // where this gesture started
     if (!sraf) gy = gt = scrollY;
     gt = Math.max(0, Math.min(maxY(), gt + dy * WHEEL));
     wheeling = true;
